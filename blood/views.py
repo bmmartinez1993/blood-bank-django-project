@@ -25,7 +25,7 @@ def blood_list(request):
         bloods = bloods.filter(blood_type=blood_type_filter)
 
     if region_filter:
-        bloods = bloods.filter(clinic__region__name=region_filter)
+        bloods = bloods.filter(clinic__subregion__region__name=region_filter)
 
     if subregion_filter:
         bloods = bloods.filter(clinic__subregion__name=subregion_filter)

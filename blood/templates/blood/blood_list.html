@@ -1,93 +1,176 @@
-<!-- templates/blood/blood_list.html -->
-<!DOCTYPE html>
+{% load static %}
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Available Blood Records</title>
-</head>
-<body>
-    <h1>Available Blood Records</h1>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
 
-    <!-- Search and Filter Form -->
-    <form method="get">
-        <div>
-            <label for="search">Search</label>
-            <input type="text" id="search" name="search" value="{{ search_query }}" placeholder="Search by clinic or blood type">
-        </div>
-        <div>
-            <label for="clinic">Clinic</label>
-            <input type="text" id="clinic" name="clinic" value="{{ clinic_filter }}" placeholder="Filter by clinic">
-        </div>
-        <div>
-            <label for="blood_type">Blood Type</label>
-            <select id="blood_type" name="blood_type">
-                <option value="">All</option>
-                {% for blood_type in blood_types %}
-                    <option value="{{ blood_type.blood_type }}" {% if blood_type.blood_type == blood_type_filter %}selected{% endif %}>
-                        {{ blood_type.blood_type }}
-                    </option>
-                {% endfor %}
-            </select>
-        </div>
-        <div>
-            <label for="region">Region</label>
-            <select id="region" name="region">
-                <option value="">All</option>
-                {% for region in regions %}
-                    <option value="{{ region.name }}" {% if region.name == region_filter %}selected{% endif %}>
-                        {{ region.name }}
-                    </option>
-                {% endfor %}
-            </select>
-        </div>
-        <div>
-            <label for="subregion">SubRegion</label>
-            <select id="subregion" name="subregion">
-                <option value="">All</option>
-                {% for subregion in subregions %}
-                    <option value="{{ subregion.name }}" {% if subregion.name == subregion_filter %}selected{% endif %}>
-                        {{ subregion.name }}
-                    </option>
-                {% endfor %}
-            </select>
-        </div>
-        <div>
-            <label for="sort_by">Sort By</label>
-            <select id="sort_by" name="sort_by">
-                <option value="clinic__name" {% if sort_by == 'clinic__name' %}selected{% endif %}>Clinic Name</option>
-                <option value="blood_type" {% if sort_by == 'blood_type' %}selected{% endif %}>Blood Type</option>
-                <option value="quantity" {% if sort_by == 'quantity' %}selected{% endif %}>Quantity</option>
-            </select>
-        </div>
-        <button type="submit">Apply Filters</button>
-    </form>
+    <title>Checkout example for Bootstrap</title>
 
-    <table border="1">
-        <thead>
-            <tr>
-                <th>Clinic</th>
-                <th>Region</th>
-                <th>SubRegion</th>
-                <th>Blood Type</th>
-                <th>Quantity</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for blood in bloods %}
-                <tr>
-                    <td>{{ blood.clinic.name }}</td>
-                    <td>{{ blood.clinic.region.name }}</td>
-                    <td>{{ blood.clinic.subregion.name }}</td>
-                    <td>{{ blood.blood_type }}</td>
-                    <td>{{ blood.quantity }}</td>
-                </tr>
-            {% empty %}
-                <tr>
-                    <td colspan="5">No blood records found</td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-</body>
+    <link rel="canonical" href="https://getbootstrap.com/docs/4.0/examples/checkout/">
+
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/form-validation.css' %}" rel="stylesheet">
+    <link href="{% static 'css/custom.css' %}" rel="stylesheet">
+
+  </head>
+
+  <body class="bg-light">
+
+    <div class="container">
+      <div class="py-5 text-center">
+        <h2>blood.gov.kg</h2>
+        <p class="lead">"An online platform for managing blood donations, clinics, and regions."</p>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4 order-md-2 mb-4">
+          <h4 class="d-flex justify-content-between align-items-center mb-3">
+            <span class="text-muted">Statistics</span>
+            <span class="badge badge-secondary badge-pill">3</span>
+          </h4>
+          <ul class="list-group mb-3">
+            <li class="list-group-item d-flex justify-content-between lh-condensed">
+              <div>
+                <h6 class="my-0">Number of ...</h6>
+                <small class="text-muted">Brief description ...</small>
+              </div>
+              <span class="text-muted">xx</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="col-md-8 order-md-1">
+          <h4 class="mb-3">General search</h4>
+          <form class="needs-validation" method="get" >
+
+            <div class="mb-3">
+              <label for="search">Search <span class="text-muted">(Optional)</span></label>
+              <input type="text" class="form-control" id="search" name="search" value="{{ search_query }}" placeholder="Search by clinic or blood type">
+            </div>
+
+            <div class="mb-3">
+              <label for="clinic">Clinic <span class="text-muted">(Optional)</span></label>
+              <input type="text" class="form-control" id="clinic" name="clinic" value="{{ clinic_filter }}" placeholder="Filter by clinic">
+            </div>
+
+            <div class="row">
+
+              <div class="col-md-4 mb-3">
+                <label for="blood_type">Blood type</label>
+                <select class="custom-select d-block w-100" id="blood_type" name="blood_type">
+                  <option value="">All</option>
+                    {% for blood_type in blood_types %}
+                        <option value="{{ blood_type.blood_type }}" {% if blood_type.blood_type == blood_type_filter %}selected{% endif %}>
+                            {{ blood_type.blood_type }}
+                        </option>
+                    {% endfor %}
+                </select>
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <label for="region">Region</label>
+                <select class="custom-select d-block w-100" id="region" name="region">
+                    <option value="">All</option>
+                    {% for region in regions %}
+                        <option value="{{ region.name }}" {% if region.name == region_filter %}selected{% endif %}>
+                            {{ region.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <label for="subregion">Sub region</label>
+                <select class="custom-select d-block w-100" id="subregion" name="subregion">
+                  <option value="">All</option>
+                  {% for subregion in subregions %}
+                      <option value="{{ subregion.name }}" {% if subregion.name == subregion_filter %}selected{% endif %}>
+                          {{ subregion.name }}
+                      </option>
+                  {% endfor %}
+                </select>
+              </div>
+
+            </div>
+
+            <div class="d-block mb-3">
+              <label for="sort_by">Sort by</label>
+                <select class="custom-select d-block w-100" id="sort_by" name="sory_by">
+                   <option value="clinic__name" {% if sort_by == 'clinic__name' %}selected{% endif %}>Clinic Name</option>
+                  <option value="blood_type" {% if sort_by == 'blood_type' %}selected{% endif %}>Blood Type</option>
+                  <option value="quantity" {% if sort_by == 'quantity' %}selected{% endif %}>Quantity</option>
+                </select>
+            </div>
+
+            <hr class="mb-4">
+            <button class="btn btn-primary btn-lg btn-block" type="submit" style="margin-bottom: 20px">Apply filters</button>
+
+          </form>
+        </div>
+      </div>
+
+
+      <!-- Table -->
+      <table class="table table-striped" >
+          <thead>
+          <tr>
+              <th scope="col">Clinic</th>
+              <th scope="col">Region</th>
+              <th scope="col">Sub region</th>
+              <th scope="col">Blood type</th>
+              <th scope="col">Quantity</th>
+          </tr>
+          </thead>
+          <tbody>
+          {% for blood in bloods %}
+              <tr>
+              <td>{{ blood.clinic.name }}</td>
+              <td>{{ blood.clinic.region.name }}</td>
+              <td>{{ blood.clinic.subregion.name }}</td>
+              <td>{{ blood.blood_type }}</td>
+              <td>{{ blood.quantity }}</td>
+              </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+
+
+      <footer class="my-5 pt-5 text-muted text-center text-small">
+        <p class="mb-1">&copy; blood.gov.kg</p>
+      </footer>
+
+    </div>
+
+    <!-- Bootstrap core JavaScript -->
+    <script src="{% static 'js/jquery-3.2.1.slim.min.js' %}" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script>window.jQuery || document.write('<script src="{% static 'js/vendor/jquery-slim.min.js' %}"><\/script>')</script>
+    <script src="{% static 'js/vendor/popper.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'js/vendor/holder.min.js' %}"></script>
+    <script>
+      // Example starter JavaScript for disabling form submissions if there are invalid fields
+      (function() {
+        'use strict';
+
+        window.addEventListener('load', function() {
+          // Fetch all the forms we want to apply custom Bootstrap validation styles to
+          var forms = document.getElementsByClassName('needs-validation');
+
+          // Loop over them and prevent submission
+          var validation = Array.prototype.filter.call(forms, function(form) {
+            form.addEventListener('submit', function(event) {
+              if (form.checkValidity() === false) {
+                event.preventDefault();
+                event.stopPropagation();
+              }
+              form.classList.add('was-validated');
+            }, false);
+          });
+        }, false);
+      })();
+    </script>
+  </body>
 </html>
