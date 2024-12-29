@@ -128,7 +128,7 @@
           {% for blood in bloods %}
               <tr>
               <td>{{ blood.clinic.name }}</td>
-              <td>{{ blood.clinic.region.name }}</td>
+              <td>{{ blood.clinic.subregion.region.name }}</td>
               <td>{{ blood.clinic.subregion.name }}</td>
               <td>{{ blood.blood_type }}</td>
               <td>{{ blood.quantity }}</td>
