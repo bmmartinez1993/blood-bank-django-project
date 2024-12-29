@@ -31,15 +31,17 @@
             <span class="text-muted">Statistics</span>
             <span class="badge badge-secondary badge-pill">3</span>
           </h4>
-          <ul class="list-group mb-3">
-            <li class="list-group-item d-flex justify-content-between lh-condensed">
-              <div>
-                <h6 class="my-0">Number of ...</h6>
-                <small class="text-muted">Brief description ...</small>
-              </div>
-              <span class="text-muted">xx</span>
-            </li>
-          </ul>
+            {% for blood_type, quantity in blood_type_count.items %}
+              <ul class="list-group mb-3">
+                <li class="list-group-item d-flex justify-content-between lh-condensed">
+                      <div>
+                        <h6 class="my-0">{{blood_type}}</h6>
+                        <small class="text-muted">Quantity of blood available.</small>
+                      </div>
+                  <span class="text-muted">{{quantity}}</span>
+                </li>
+              </ul>
+            {% endfor %}
         </div>
 
         <div class="col-md-8 order-md-1">

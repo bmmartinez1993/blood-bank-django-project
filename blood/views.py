@@ -1,7 +1,9 @@
+from collections import defaultdict
+
 from django.shortcuts import render
 from .models import ClinicBlood
 from location.models import Region, SubRegion
-from django.db.models import Q
+from django.db.models import Q, Count
 
 
 def blood_list(request):
@@ -37,6 +39,12 @@ def blood_list(request):
     regions = Region.objects.all()
     subregions = SubRegion.objects.all()
 
+    # Number of blood types available and their quantity in all clinics.
+    blood_type_count = defaultdict(int)
+    for blood in bloods:
+        blood_type_count[blood.blood_type] += blood.quantity
+    blood_type_count = dict(blood_type_count)
+
     return render(request, 'blood/blood_list.html', {
         'bloods': bloods,
         'search_query': search_query,
@@ -47,5 +55,6 @@ def blood_list(request):
         'clinics': clinics,
         'blood_types': blood_types,
         'regions': regions,
-        'subregions': subregions
+        'subregions': subregions,
+        "blood_type_count": blood_type_count,
     })
