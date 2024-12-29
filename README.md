@@ -23,12 +23,43 @@
    * It will be many-to-many relationship and we will use 3rd table named ClinicBlood with clinic_id, blood_id, and quantity. 
    * Blood ERM
      * Type (A+, ...)
-   * ClinicBlood EMR
-     * Clinic (maybe we add region, so that it is easier to filter - faster!)
-     * Blood
+   * ClinicBlood ERM
+     * Clinic FK (maybe we add region, so that it is easier to filter - faster!)
+     * Blood FK
      * Quantity
-3. Later we can add donors, and patients. Donors are the people who will leave the request to submit their blood. And patients are people who leave the request to receive the blood.
+   * Code
+   ```
+   Find all blood types in a clinic
+   <clinic_object>.clinic_blood.all()
+
+   Find all clinics storing a specific blood type:
+   <blood_object>.clinic_blood.all()
+   ```
+3. Later we can add donors, and patients. 
+   Donors are the people who will leave the request to submit their blood. 
+   Patients are people who leave the request to receive the blood.
 
 ## Limitations and potential problems
-1. To maintain the system up-to-date the responsible entity (person, organization, multiple entities) must input new data, and must update the system when they give blood. So, for this reason, adding the logic for patient and donor is request. And it will resolve this issue. 
+1. To maintain the system up-to-date the responsible entity (person, organization, multiple entities) must input new data, and must update the system when they give blood. 
+   So, for this reason, adding the logic for patient and donor is required, and it will resolve this issue. 
+   How?
+   When the patient requests the blood, the system will automatically decrease the quantity of the blood in the clinic. 
+   When the donor gives the blood, the system will automatically increase the quantity of the blood in the clinic.
    But now, we will assume that admin is keeping the database up-to-date.
+
+## How to run the project?
+
+```shell
+# Create a virtual environment and install the dependencies
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+
+# Setup the PYTHONPATH
+
+# Create database
+
+# Run the server
+python manage.py migrate
+python manage.py runserver
+```
