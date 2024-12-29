@@ -46,20 +46,42 @@
    When the patient requests the blood, the system will automatically decrease the quantity of the blood in the clinic. 
    When the donor gives the blood, the system will automatically increase the quantity of the blood in the clinic.
    But now, we will assume that admin is keeping the database up-to-date.
+2. Add opening hours for the clinic. That will help to receive the blood in emergency cases.
 
 ## How to run the project?
 
 ```shell
-# Create a virtual environment and install the dependencies
+# Create a virtual environment and install the dependencies.
 python -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
-
-# Setup the PYTHONPATH
-
-# Create database
-
-# Run the server
 python manage.py migrate
+
+# Run the server.
 python manage.py runserver
+```
+
+```shell
+# Helpers.
+  
+# Create a superuser.
+python manage.py createsuperuser
+
+# Create a new app.
+python manage.py startapp <app_name>
+
+# Create a new migration.
+python manage.py makemigrations
+
+# Apply the migrations.
+python manage.py migrate
+
+# Run the tests.
+python manage.py test
+
+# Run the shell.
+python manage.py shell
+
+# Collect the static files.
+python manage.py collectstatic
 ```
