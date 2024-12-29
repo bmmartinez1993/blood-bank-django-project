@@ -5,15 +5,14 @@ from django.db.models import Q
 
 
 def blood_list(request):
-    # Get query parameters for search and filtering
+    bloods = ClinicBlood.objects.all()
+
+    # Get query parameters for search and filtering.
     search_query = request.GET.get('search', '')
     clinic_filter = request.GET.get('clinic', '')
     blood_type_filter = request.GET.get('blood_type', '')
     region_filter = request.GET.get('region', '')
     subregion_filter = request.GET.get('subregion', '')
-
-    # Start with all ClinicBlood records
-    bloods = ClinicBlood.objects.all()
 
     # Apply filters if search query or filters are provided
     if search_query:
@@ -31,11 +30,8 @@ def blood_list(request):
     if subregion_filter:
         bloods = bloods.filter(clinic__subregion__name=subregion_filter)
 
-    # You can add sorting logic (e.g., sorting by clinic name or blood type)
     sort_by = request.GET.get('sort_by', 'clinic__name')
     bloods = bloods.order_by(sort_by)
-
-    # Get available clinics, blood types, regions, and subregions for the filter options
     clinics = ClinicBlood.objects.values('clinic__name').distinct()
     blood_types = ClinicBlood.objects.values('blood_type').distinct()
     regions = Region.objects.all()
