@@ -9,6 +9,12 @@ from django.db.models import Q, Count
 def blood_list(request):
     bloods = ClinicBlood.objects.all()
 
+    # Number of blood types available and their quantity in all clinics.
+    blood_type_count = defaultdict(int)
+    for blood in bloods:
+        blood_type_count[blood.blood_type] += blood.quantity
+    blood_type_count = dict(blood_type_count)
+
     # Get query parameters for search and filtering.
     search_query = request.GET.get('search', '')
     clinic_filter = request.GET.get('clinic', '')
@@ -38,12 +44,6 @@ def blood_list(request):
     blood_types = ClinicBlood.objects.values('blood_type').distinct()
     regions = Region.objects.all()
     subregions = SubRegion.objects.all()
-
-    # Number of blood types available and their quantity in all clinics.
-    blood_type_count = defaultdict(int)
-    for blood in bloods:
-        blood_type_count[blood.blood_type] += blood.quantity
-    blood_type_count = dict(blood_type_count)
 
     return render(request, 'blood/blood_list.html', {
         'bloods': bloods,
