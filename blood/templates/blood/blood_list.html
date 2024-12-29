@@ -1,0 +1,93 @@
+<!-- templates/blood/blood_list.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Blood Records</title>
+</head>
+<body>
+    <h1>Available Blood Records</h1>
+
+    <!-- Search and Filter Form -->
+    <form method="get">
+        <div>
+            <label for="search">Search</label>
+            <input type="text" id="search" name="search" value="{{ search_query }}" placeholder="Search by clinic or blood type">
+        </div>
+        <div>
+            <label for="clinic">Clinic</label>
+            <input type="text" id="clinic" name="clinic" value="{{ clinic_filter }}" placeholder="Filter by clinic">
+        </div>
+        <div>
+            <label for="blood_type">Blood Type</label>
+            <select id="blood_type" name="blood_type">
+                <option value="">All</option>
+                {% for blood_type in blood_types %}
+                    <option value="{{ blood_type.blood_type }}" {% if blood_type.blood_type == blood_type_filter %}selected{% endif %}>
+                        {{ blood_type.blood_type }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="region">Region</label>
+            <select id="region" name="region">
+                <option value="">All</option>
+                {% for region in regions %}
+                    <option value="{{ region.name }}" {% if region.name == region_filter %}selected{% endif %}>
+                        {{ region.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="subregion">SubRegion</label>
+            <select id="subregion" name="subregion">
+                <option value="">All</option>
+                {% for subregion in subregions %}
+                    <option value="{{ subregion.name }}" {% if subregion.name == subregion_filter %}selected{% endif %}>
+                        {{ subregion.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="sort_by">Sort By</label>
+            <select id="sort_by" name="sort_by">
+                <option value="clinic__name" {% if sort_by == 'clinic__name' %}selected{% endif %}>Clinic Name</option>
+                <option value="blood_type" {% if sort_by == 'blood_type' %}selected{% endif %}>Blood Type</option>
+                <option value="quantity" {% if sort_by == 'quantity' %}selected{% endif %}>Quantity</option>
+            </select>
+        </div>
+        <button type="submit">Apply Filters</button>
+    </form>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Clinic</th>
+                <th>Region</th>
+                <th>SubRegion</th>
+                <th>Blood Type</th>
+                <th>Quantity</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for blood in bloods %}
+                <tr>
+                    <td>{{ blood.clinic.name }}</td>
+                    <td>{{ blood.clinic.region.name }}</td>
+                    <td>{{ blood.clinic.subregion.name }}</td>
+                    <td>{{ blood.blood_type }}</td>
+                    <td>{{ blood.quantity }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5">No blood records found</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
