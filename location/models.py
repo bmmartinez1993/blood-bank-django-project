@@ -15,6 +15,9 @@ class SubRegion(models.Model):
     def __str__(self):
         return self.name
 
+    class Meta:
+        unique_together = ('name', 'region')
+
 
 class Clinic(models.Model):
     CLINIC_TYPES = [
@@ -39,3 +42,6 @@ class Clinic(models.Model):
 
     def __str__(self):
         return self.name
+
+    class Meta:
+        unique_together = ('name', 'subregion')

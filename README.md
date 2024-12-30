@@ -38,6 +38,7 @@
 3. Later we can add donors, and patients. 
    Donors are the people who will leave the request to submit their blood. 
    Patients are people who leave the request to receive the blood.
+   Any person can register to platform. Then this users can request blood or become a donor, and they can see their requests in their profile after login
 
 ## Limitations and potential problems
 1. To maintain the system up-to-date the responsible entity (person, organization, multiple entities) must input new data, and must update the system when they give blood. 
@@ -45,7 +46,6 @@
    How?
    When the patient requests the blood, the system will automatically decrease the quantity of the blood in the clinic. 
    When the donor gives the blood, the system will automatically increase the quantity of the blood in the clinic.
-   But now, we will assume that admin is keeping the database up-to-date.
 2. Add opening hours for the clinic. That will help to receive the blood in emergency cases.
 
 ## How to run the project?
