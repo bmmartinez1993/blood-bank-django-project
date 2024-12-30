@@ -1,21 +1,22 @@
+from django.contrib import messages
 from django.contrib.auth import authenticate, login
+from django.contrib.auth import logout
 from django.contrib.auth.forms import AuthenticationForm
 from django.shortcuts import render, redirect
+
 from .forms import SignUpForm
-from django.contrib import messages
 
 
-def sign_up(request):
+def signup_view(request):
     if request.method == "POST":
         form = SignUpForm(request.POST)
-
         if form.is_valid():
             messages.success(request, 'Account created successfully')
             form.save()
             return redirect('login')
-
     else:
         form = SignUpForm()
+
     return render(request, 'shared/signup.html', {'form': form})
 
 
@@ -39,3 +40,9 @@ def login_view(request):
         form = AuthenticationForm()
 
     return render(request, 'shared/login.html', {'form': form})
+
+
+def logout_view(request):
+    logout(request)
+    messages.success(request, "You have been logged out successfully.")
+    return redirect('login')
