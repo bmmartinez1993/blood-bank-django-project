@@ -72,7 +72,7 @@ def blood_request(request):
             blood_request = form.save(commit=False)
             blood_request.user = request.user
             blood_request.save()
-            return HttpResponse('Your blood request has been submitted!')
+            return render(request, 'blood/blood_request_success.html')
     else:
         form = BloodRequestForm()
     return render(request, 'blood/blood_request.html', {'form': form})
@@ -86,7 +86,7 @@ def donor_registration(request):
             donor_registration = form.save(commit=False)
             donor_registration.user = request.user
             donor_registration.save()
-            return HttpResponse('You have successfully registered as a donor!')
+            return render(request, 'blood/donor_registration_success.html')
     else:
         form = DonorRegistrationForm()
     return render(request, 'blood/donor_registration.html', {'form': form})
