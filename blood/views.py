@@ -1,9 +1,13 @@
 from collections import defaultdict
 
+from django.contrib.auth.decorators import login_required
+from django.db.models import Q
+from django.http import HttpResponse
 from django.shortcuts import render
-from .models import ClinicBlood
+
 from location.models import Region, SubRegion
-from django.db.models import Q, Count
+from .forms import BloodRequestForm, DonorRegistrationForm
+from .models import ClinicBlood
 
 
 def blood_list(request):
@@ -58,3 +62,31 @@ def blood_list(request):
         'subregions': subregions,
         "blood_type_count": blood_type_count,
     })
+
+
+@login_required(login_url='/login/')
+def blood_request(request):
+    if request.method == 'POST':
+        form = BloodRequestForm(request.POST)
+        if form.is_valid():
+            blood_request = form.save(commit=False)
+            blood_request.user = request.user
+            blood_request.save()
+            return HttpResponse('Your blood request has been submitted!')
+    else:
+        form = BloodRequestForm()
+    return render(request, 'blood/blood_request.html', {'form': form})
+
+
+@login_required(login_url='/login/')
+def donor_registration(request):
+    if request.method == 'POST':
+        form = DonorRegistrationForm(request.POST)
+        if form.is_valid():
+            donor_registration = form.save(commit=False)
+            donor_registration.user = request.user
+            donor_registration.save()
+            return HttpResponse('You have successfully registered as a donor!')
+    else:
+        form = DonorRegistrationForm()
+    return render(request, 'blood/donor_registration.html', {'form': form})

@@ -10,11 +10,11 @@
                 <a class="nav-link" href="/"><span class="sr-only">Search</span></a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#">Blood donation</a>
+                <a class="nav-link" href="{% url 'donor_registration' %}">Blood donation</a>
             </li>
 
             <li class="nav-item">
-                <a class="nav-link" href="#">Blood request</a>
+                <a class="nav-link" href="{% url 'blood_request' %}">Blood request</a>
             </li>
 
             {% if user.is_authenticated %}

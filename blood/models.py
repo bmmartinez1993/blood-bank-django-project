@@ -1,19 +1,12 @@
+from django.contrib.auth.models import User
 from django.db import models
-from location.models import Clinic
+from django.utils import timezone
+
+from location.models import Clinic, Region, SubRegion
+from shared.enums import BLOOD_TYPES, BLOOD_DONATION_STATUS, BLOOD_REQUEST_STATUS
 
 
 class ClinicBlood(models.Model):
-    BLOOD_TYPES = [
-        ('A+', 'A+'),
-        ('A-', 'A-'),
-        ('B+', 'B+'),
-        ('B-', 'B-'),
-        ('O+', 'O+'),
-        ('O-', 'O-'),
-        ('AB+', 'AB+'),
-        ('AB-', 'AB-'),
-    ]
-
     clinic = models.ForeignKey(Clinic, on_delete=models.CASCADE, related_name='clinic_blood')
     blood_type = models.CharField(max_length=3, choices=BLOOD_TYPES)
     quantity = models.PositiveIntegerField(default=0)  # Number of units of blood available in the clinic.
@@ -36,3 +29,28 @@ class ClinicBlood(models.Model):
         """Increase the quantity of blood when a donor gives blood."""
         self.quantity += amount
         self.save()
+
+
+class BloodRequest(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='blood_requests')
+    blood_type = models.CharField(max_length=3, choices=BLOOD_TYPES)
+    quantity = models.PositiveIntegerField()
+    region = models.ForeignKey(Region, on_delete=models.CASCADE, related_name='blood_requests')
+    subregion = models.ForeignKey(SubRegion, on_delete=models.CASCADE, related_name='blood_requests')
+    status = models.CharField(max_length=20, default='Pending', choices=BLOOD_REQUEST_STATUS)
+    created_at = models.DateTimeField(default=timezone.now)
+
+    def __str__(self):
+        return f"{self.user.username} - {self.blood_type} - {self.status}"
+
+
+class DonorRegistration(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='donor_registrations')
+    blood_type = models.CharField(max_length=3, choices=BLOOD_TYPES)
+    region = models.ForeignKey(Region, on_delete=models.CASCADE, related_name='donor_registrations')
+    subregion = models.ForeignKey(SubRegion, on_delete=models.CASCADE, related_name='donor_registrations')
+    status = models.CharField(max_length=20, default='Pending', choices=BLOOD_DONATION_STATUS)
+    created_at = models.DateTimeField(default=timezone.now)
+
+    def __str__(self):
+        return f"{self.user.username} - {self.blood_type} - {self.status}"

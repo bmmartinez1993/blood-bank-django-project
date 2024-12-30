@@ -1,0 +1,12 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}Donor Registration{% endblock %}
+
+{% block content %}
+  <h2>Register as a Donor</h2>
+  <form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Register as Donor</button>
+  </form>
+{% endblock %}
