@@ -93,8 +93,7 @@
                         <select class="custom-select d-block w-100" id="blood_type" name="blood_type">
                             <option value="">All</option>
                             {% for blood_type in blood_types %}
-                            <option value="{{ blood_type.blood_type }}" {% if blood_type.blood_type== blood_type_filter
-                                    %}selected{% endif %}>
+                            <option value="{{ blood_type.blood_type }}" {% if blood_type.blood_type == blood_type_filter%}selected{% endif %}>
                                 {{ blood_type.blood_type }}
                             </option>
                             {% endfor %}
@@ -106,7 +105,7 @@
                         <select class="custom-select d-block w-100" id="region" name="region">
                             <option value="">All</option>
                             {% for region in regions %}
-                            <option value="{{ region.name }}" {% if region.name== region_filter %}selected{% endif %}>
+                            <option value="{{ region.name }}" {% if region.name == region_filter %}selected{% endif %}>
                                 {{ region.name }}
                             </option>
                             {% endfor %}
@@ -118,8 +117,7 @@
                         <select class="custom-select d-block w-100" id="subregion" name="subregion">
                             <option value="">All</option>
                             {% for subregion in subregions %}
-                            <option value="{{ subregion.name }}" {% if subregion.name== subregion_filter %}selected{%
-                                    endif %}>
+                            <option value="{{ subregion.name }}" {% if subregion.name == subregion_filter %}selected{% endif %}>
                                 {{ subregion.name }}
                             </option>
                             {% endfor %}
@@ -131,12 +129,9 @@
                 <div class="d-block mb-3">
                     <label for="sort_by">Sort by</label>
                     <select class="custom-select d-block w-100" id="sort_by" name="sory_by">
-                        <option value="clinic__name" {% if sort_by==
-                        'clinic__name' %}selected{% endif %}>Clinic Name</option>
-                        <option value="blood_type" {% if sort_by==
-                        'blood_type' %}selected{% endif %}>Blood Type</option>
-                        <option value="quantity" {% if sort_by==
-                        'quantity' %}selected{% endif %}>Quantity</option>
+                        <option value="clinic__name" {% if sort_by == 'clinic__name' %}selected{% endif %}>Clinic Name</option>
+                        <option value="blood_type" {% if sort_by == 'blood_type' %}selected{% endif %}>Blood Type</option>
+                        <option value="quantity" {% if sort_by == 'quantity' %}selected{% endif %}>Quantity</option>
                     </select>
                 </div>
 
