@@ -122,19 +122,37 @@
               <th scope="col">Clinic</th>
               <th scope="col">Region</th>
               <th scope="col">Sub region</th>
-              <th scope="col">Blood type</th>
+              <th scope="col">Address</th>
+              <th scope="col">Blood</th>
               <th scope="col">Quantity</th>
+              <th scope="col">Contact details</th>
           </tr>
           </thead>
           <tbody>
           {% for blood in bloods %}
               <tr>
-              <td>{{ blood.clinic.name }}</td>
-              <td>{{ blood.clinic.subregion.region.name }}</td>
-              <td>{{ blood.clinic.subregion.name }}</td>
-              <td>{{ blood.blood_type }}</td>
-              <td>{{ blood.quantity }}</td>
+                  <td>{{ blood.clinic.name }}</td>
+                  <td>{{ blood.clinic.subregion.region.name }}</td>
+                  <td>{{ blood.clinic.subregion.name }}</td>
+                  <td>{{ blood.clinic.address }}</td>
+                  <td>{{ blood.blood_type }}</td>
+                  <td>{{ blood.quantity }}</td>
+                  <td>
+                      <a href="tel:{{ blood.clinic.phone_number }}">{{ blood.clinic.phone_number }}</a>
+
+                      {% if blood.clinic.email_address %}
+                          <br>
+                          <a href="mailto:{{ blood.clinic.email_address }}">{{ blood.clinic.email_address }}</a>
+                      {% endif %}
+
+                      {% if blood.clinic.extra_contact_info %}
+                          <br>
+                          Extra details:
+                          {{ blood.clinic.extra_contact_info }}
+                      {% endif %}
+                 </td>
               </tr>
+
           {% endfor %}
           </tbody>
         </table>
