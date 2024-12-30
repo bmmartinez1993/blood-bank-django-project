@@ -7,15 +7,15 @@ from django.contrib import messages
 
 def sign_up(request):
     if request.method == "POST":
-        fm = SignUpForm(request.POST)
+        form = SignUpForm(request.POST)
 
-        if fm.is_valid():
+        if form.is_valid():
             messages.success(request, 'Account created successfully')
-            fm.save()
+            form.save()
             return redirect('login')
 
     else:
-        fm = SignUpForm()
+        form = SignUpForm()
     return render(request, 'shared/signup.html', {'form': form})
 
 
