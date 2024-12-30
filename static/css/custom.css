@@ -14,3 +14,12 @@
     -moz-appearance: none;
     appearance: none;
 }
+
+.navbar {
+    margin-top: 20px;
+}
+
+.sr-only {
+    color: black;
+    font-weight: bold;
+}
