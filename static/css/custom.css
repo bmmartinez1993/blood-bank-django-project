@@ -23,3 +23,24 @@
     color: black;
     font-weight: bold;
 }
+
+.custom-form-center {
+    margin: 0 auto;
+    width: 100%;
+    padding: 15px;
+}
+
+.custom-h2 {
+    padding-left: 15px;
+}
+
+.custom-form-group {
+    padding-bottom: 10px;
+    width: 100%;
+}
+
+.custom-form-center input {
+    border-radius: 55px;
+    border: 1px solid #ced4da;
+    padding: 5px 15px;
+}
