@@ -4,32 +4,34 @@
 
 {% block content %}
 
-<div class="custom-form-center">
-    <h2 class="custom-h2">Signup</h2>
-        <form action="" method="post" novalidate class="needs-validation">
-            {% csrf_token %}
-            {% for form in form %}
-                <div class="custom-form-group">
-                    {{ form.label_tag }}
-                    {{ form }}
-                    {% if form.help_text %}
-                        <small class="form-text text-muted">{{ form.help_text }}</small>
-                    {% endif %}
-                    <small class="text-danger">{{ form.errors|striptags }}</small>
-                </div>
-            {% endfor %}
-            <button type="submit" class="btn btn-primary">Submit</button>
-        </form>
+<div class="py-4 text-center">
+    <h2>Signup</h2>
+</div>
 
-        {% if messages %}
-            {% for message in messages %}
-                <small {% if message.tags %} class="{{ message.tags }}" {% endif %}>{{ message }}</small>
-            {% endfor %}
-        {% endif %}
+<div class="custom-form-center">
+    <form action="" method="post" novalidate class="needs-validation">
+        {% csrf_token %}
+        {% for form in form %}
+            <div class="custom-form-group">
+                {{ form.label_tag }}
+                {{ form }}
+                {% if form.help_text %}
+                    <small class="form-text text-muted">{{ form.help_text }}</small>
+                {% endif %}
+                <small class="text-danger">{{ form.errors|striptags }}</small>
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+
+    {% if messages %}
+        {% for message in messages %}
+            <small {% if message.tags %} class="{{ message.tags }}" {% endif %}>{{ message }}</small>
+        {% endfor %}
+    {% endif %}
 
     <p>Already have an account? <a href="{% url 'login' %}">Log in</a></p>
 
 </div>
-
 
 {% endblock %}
