@@ -31,6 +31,13 @@
     text-decoration: underline;
 }
 
+.custom-form select, .custom-form input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
 .custom-form-center {
     margin: 0 auto;
     width: 100%;

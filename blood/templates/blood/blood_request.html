@@ -8,30 +8,37 @@
     <h2>Request Blood</h2>
 </div>
 
-<form method="POST">
-  {% csrf_token %}
 
-  <div class="mb-3">
-    <label for="id_blood_type" class="form-label">Blood Type</label>
-    {{ form.blood_type }}
+<div class="container d-flex justify-content-center">
+  <div class="p-4" style="width: 100%;">
+
+    <form class="custom-form" method="POST">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label for="id_blood_type" class="form-label">Blood Type</label>
+        {{ form.blood_type }}
+      </div>
+
+      <div class="mb-3">
+        <label for="id_quantity" class="form-label">Quantity</label>
+        {{ form.quantity }}
+      </div>
+
+      <div class="mb-3">
+        <label for="id_region" class="form-label">Region</label>
+        {{ form.region }}
+      </div>
+
+      <div class="mb-3">
+        <label for="id_subregion" class="form-label">Subregion</label>
+        {{ form.subregion }}
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 py-2">Submit Request</button>
+
+    </form>
   </div>
-
-  <div class="mb-3">
-    <label for="id_quantity" class="form-label">Quantity</label>
-    {{ form.quantity }}
-  </div>
-
-  <div class="mb-3">
-    <label for="id_region" class="form-label">Region</label>
-    {{ form.region }}
-  </div>
-
-  <div class="mb-3">
-    <label for="id_subregion" class="form-label">Subregion</label>
-    {{ form.subregion }}
-  </div>
-
-  <button type="submit" class="btn btn-primary">Submit Request</button>
-</form>
+</div>
 
 {% endblock %}

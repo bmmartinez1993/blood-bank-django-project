@@ -4,27 +4,33 @@
 
 {% block content %}
 <div class="py-4 text-center">
-  <h2>Donor Registration</h2>
+    <h2>Blood Donation</h2>
 </div>
 
-<form method="POST">
-  {% csrf_token %}
+<div class="container d-flex justify-content-center">
+  <div class="p-4" style="width: 100%;">
 
-  <div class="mb-3">
-    <label for="id_blood_type" class="form-label">Blood Type</label>
-    {{ form.blood_type }}
+    <form class="custom-form" method="POST">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label for="id_blood_type" class="form-label fw-bold">Blood Type</label>
+        {{ form.blood_type }}
+      </div>
+
+      <div class="mb-3">
+        <label for="id_region" class="form-label fw-bold">Region</label>
+        {{ form.region }}
+      </div>
+
+      <div class="mb-3">
+        <label for="id_subregion" class="form-label fw-bold">Subregion</label>
+        {{ form.subregion }}
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 py-2">Register as Donor</button>
+    </form>
   </div>
+</div>
 
-  <div class="mb-3">
-    <label for="id_region" class="form-label">Region</label>
-    {{ form.region }}
-  </div>
-
-  <div class="mb-3">
-    <label for="id_subregion" class="form-label">Subregion</label>
-    {{ form.subregion }}
-  </div>
-
-  <button type="submit" class="btn btn-primary">Register as Donor</button>
-</form>
 {% endblock %}
