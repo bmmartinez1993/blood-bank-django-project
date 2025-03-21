@@ -8,145 +8,144 @@
     <h1 class="big-heading">Search</h1>
 </div>
 
+<div class="container">
+    <div class="row">
+        <div class="col-md-4 order-md-2 mb-4">
+            <h4 class="d-flex justify-content-between align-items-center mb-3">
+                <span class="text-muted">Statistics</span>
+                <span class="badge badge-secondary badge-pill">3</span>
+            </h4>
+            {% for blood_type, quantity in blood_type_count.items %}
+            <ul class="list-group mb-3">
+                <li class="list-group-item d-flex justify-content-between lh-condensed">
+                    <div>
+                        <h6 class="my-0">{{blood_type}}</h6>
+                        <small class="text-muted">Quantity of blood available.</small>
+                    </div>
+                    <span class="text-muted">{{quantity}}</span>
+                </li>
+            </ul>
+            {% endfor %}
+        </div>
 
-<div class="row">
-    <div class="col-md-4 order-md-2 mb-4">
-        <h4 class="d-flex justify-content-between align-items-center mb-3">
-            <span class="text-muted">Statistics</span>
-            <span class="badge badge-secondary badge-pill">3</span>
-        </h4>
-        {% for blood_type, quantity in blood_type_count.items %}
-        <ul class="list-group mb-3">
-            <li class="list-group-item d-flex justify-content-between lh-condensed">
-                <div>
-                    <h6 class="my-0">{{blood_type}}</h6>
-                    <small class="text-muted">Quantity of blood available.</small>
+        <div class="col-md-8 order-md-1">
+            <h4 class="d-flex justify-content-between align-items-center mb-3">
+                <span class="text-muted">Filter</span>
+                <span class="badge badge-secondary badge-pill">3</span>
+            </h4>
+
+            <form class="needs-validation" method="get">
+
+                <div class="mb-3">
+                    <label for="search">Search Query <span class="text-muted">(Optional)</span></label>
+                    <input type="text" class="form-control" id="search" name="search" value="{{ search_query }}"
+                           placeholder="Search by clinic or blood type">
                 </div>
-                <span class="text-muted">{{quantity}}</span>
-            </li>
-        </ul>
+
+                <div class="mb-3">
+                    <label for="clinic">Clinic name <span class="text-muted">(Optional)</span></label>
+                    <input type="text" class="form-control" id="clinic" name="clinic" value="{{ clinic_filter }}"
+                           placeholder="Filter by clinic">
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+                        <label for="blood_type">Blood type</label>
+                        <select class="custom-select d-block w-100" id="blood_type" name="blood_type">
+                            <option value="">All</option>
+                            {% for blood_type in blood_types %}
+                            <option value="{{ blood_type.blood_type }}" {% if blood_type.blood_type == blood_type_filter%}selected{% endif %}>
+                                {{ blood_type.blood_type }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label for="region">Region</label>
+                        <select class="custom-select d-block w-100" id="region" name="region">
+                            <option value="">All</option>
+                            {% for region in regions %}
+                            <option value="{{ region.name }}" {% if region.name == region_filter %}selected{% endif %}>
+                                {{ region.name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label for="subregion">Sub region</label>
+                        <select class="custom-select d-block w-100" id="subregion" name="subregion">
+                            <option value="">All</option>
+                            {% for subregion in subregions %}
+                            <option value="{{ subregion.name }}" {% if subregion.name == subregion_filter %}selected{% endif %}>
+                                {{ subregion.name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="d-block mb-3">
+                    <label for="sort_by">Sort by</label>
+                    <select class="custom-select d-block w-100" id="sort_by" name="sory_by">
+                        <option value="clinic__name" {% if sort_by == 'clinic__name' %}selected{% endif %}>Clinic Name</option>
+                        <option value="blood_type" {% if sort_by == 'blood_type' %}selected{% endif %}>Blood Type</option>
+                        <option value="quantity" {% if sort_by == 'quantity' %}selected{% endif %}>Quantity</option>
+                    </select>
+                </div>
+
+                <hr class="mb-4">
+                <button class="btn btn-primary btn-lg btn-block w-100" type="submit" style="margin-bottom: 20px; background-color: #006b54;">Apply
+                    filters
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th scope="col">Clinic</th>
+            <th scope="col">Region</th>
+            <th scope="col">Sub region</th>
+            <th scope="col">Address</th>
+            <th scope="col">Blood</th>
+            <th scope="col">Quantity</th>
+            <th scope="col">Contact details</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for blood in bloods %}
+        <tr>
+            <td>{{ blood.clinic.name }}</td>
+            <td>{{ blood.clinic.subregion.region.name }}</td>
+            <td>{{ blood.clinic.subregion.name }}</td>
+            <td>{{ blood.clinic.address }}</td>
+            <td>{{ blood.blood_type }}</td>
+            <td>{{ blood.quantity }}</td>
+            <td>
+                <a href="tel:{{ blood.clinic.phone_number }}">{{ blood.clinic.phone_number }}</a>
+
+                {% if blood.clinic.email_address %}
+                <br>
+                <a href="mailto:{{ blood.clinic.email_address }}">{{ blood.clinic.email_address }}</a>
+                {% endif %}
+
+                {% if blood.clinic.extra_contact_info %}
+                <br>
+                Extra details:
+                {{ blood.clinic.extra_contact_info }}
+                {% endif %}
+            </td>
+        </tr>
+
         {% endfor %}
-    </div>
-
-    <div class="col-md-8 order-md-1">
-        <h4 class="d-flex justify-content-between align-items-center mb-3">
-            <span class="text-muted">Filter</span>
-            <span class="badge badge-secondary badge-pill">3</span>
-        </h4>
-
-        <form class="needs-validation" method="get">
-
-            <div class="mb-3">
-                <label for="search">Search Query <span class="text-muted">(Optional)</span></label>
-                <input type="text" class="form-control" id="search" name="search" value="{{ search_query }}"
-                       placeholder="Search by clinic or blood type">
-            </div>
-
-            <div class="mb-3">
-                <label for="clinic">Clinic name <span class="text-muted">(Optional)</span></label>
-                <input type="text" class="form-control" id="clinic" name="clinic" value="{{ clinic_filter }}"
-                       placeholder="Filter by clinic">
-            </div>
-
-            <div class="row">
-
-                <div class="col-md-4 mb-3">
-                    <label for="blood_type">Blood type</label>
-                    <select class="custom-select d-block w-100" id="blood_type" name="blood_type">
-                        <option value="">All</option>
-                        {% for blood_type in blood_types %}
-                        <option value="{{ blood_type.blood_type }}" {% if blood_type.blood_type == blood_type_filter%}selected{% endif %}>
-                            {{ blood_type.blood_type }}
-                        </option>
-                        {% endfor %}
-                    </select>
-                </div>
-
-                <div class="col-md-4 mb-3">
-                    <label for="region">Region</label>
-                    <select class="custom-select d-block w-100" id="region" name="region">
-                        <option value="">All</option>
-                        {% for region in regions %}
-                        <option value="{{ region.name }}" {% if region.name == region_filter %}selected{% endif %}>
-                            {{ region.name }}
-                        </option>
-                        {% endfor %}
-                    </select>
-                </div>
-
-                <div class="col-md-4 mb-3">
-                    <label for="subregion">Sub region</label>
-                    <select class="custom-select d-block w-100" id="subregion" name="subregion">
-                        <option value="">All</option>
-                        {% for subregion in subregions %}
-                        <option value="{{ subregion.name }}" {% if subregion.name == subregion_filter %}selected{% endif %}>
-                            {{ subregion.name }}
-                        </option>
-                        {% endfor %}
-                    </select>
-                </div>
-
-            </div>
-
-            <div class="d-block mb-3">
-                <label for="sort_by">Sort by</label>
-                <select class="custom-select d-block w-100" id="sort_by" name="sory_by">
-                    <option value="clinic__name" {% if sort_by == 'clinic__name' %}selected{% endif %}>Clinic Name</option>
-                    <option value="blood_type" {% if sort_by == 'blood_type' %}selected{% endif %}>Blood Type</option>
-                    <option value="quantity" {% if sort_by == 'quantity' %}selected{% endif %}>Quantity</option>
-                </select>
-            </div>
-
-            <hr class="mb-4">
-            <button class="btn btn-primary btn-lg btn-block w-100" type="submit" style="margin-bottom: 20px; background-color: #006b54;">Apply
-                filters
-            </button>
-
-        </form>
-    </div>
+        </tbody>
+    </table>
 </div>
-
-
-<!-- Table -->
-<table class="table table-striped">
-    <thead>
-    <tr>
-        <th scope="col">Clinic</th>
-        <th scope="col">Region</th>
-        <th scope="col">Sub region</th>
-        <th scope="col">Address</th>
-        <th scope="col">Blood</th>
-        <th scope="col">Quantity</th>
-        <th scope="col">Contact details</th>
-    </tr>
-    </thead>
-    <tbody>
-    {% for blood in bloods %}
-    <tr>
-        <td>{{ blood.clinic.name }}</td>
-        <td>{{ blood.clinic.subregion.region.name }}</td>
-        <td>{{ blood.clinic.subregion.name }}</td>
-        <td>{{ blood.clinic.address }}</td>
-        <td>{{ blood.blood_type }}</td>
-        <td>{{ blood.quantity }}</td>
-        <td>
-            <a href="tel:{{ blood.clinic.phone_number }}">{{ blood.clinic.phone_number }}</a>
-
-            {% if blood.clinic.email_address %}
-            <br>
-            <a href="mailto:{{ blood.clinic.email_address }}">{{ blood.clinic.email_address }}</a>
-            {% endif %}
-
-            {% if blood.clinic.extra_contact_info %}
-            <br>
-            Extra details:
-            {{ blood.clinic.extra_contact_info }}
-            {% endif %}
-        </td>
-    </tr>
-
-    {% endfor %}
-    </tbody>
-</table>
 
 {% endblock %}

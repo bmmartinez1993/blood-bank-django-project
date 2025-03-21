@@ -1,10 +1,15 @@
 {% extends 'shared/base.html' %}
+{% load static %}
 
 {% block content %}
 
 <div class="py-5 text-center">
-    <h2>blood-bank.kg</h2>
-    <p class="lead">"Let's save lives together."</p>
+    <h1 class="big-heading">Give Blood</h1>
+    <p class="lead">Let's save lives together</p>
+
+    <img src="{% static 'img/home.jpeg' %}" class="img-fluid rounded-3 home-image" alt="Give Blood">
+
+
 </div>
 
 {% endblock %}

@@ -17,12 +17,10 @@
 </head>
 
 <body>
-    <div class="container">
-        {% include 'shared/navbar.html' %}
-        {% block content %}{% endblock %}
-    </div>
+    {% include 'shared/navbar.html' %}
+    {% block content %}{% endblock %}
 
-    <footer class="my-5 pt-5 text-muted text-center text-small">
+    <footer class="my-5 pt-1 text-muted text-center text-small">
         <p class="mb-1">&copy; blood-bank.kg</p>
     </footer>
 
