@@ -17,11 +17,18 @@
 
 .navbar {
     margin-top: 20px;
+    background-color: #db4f4f !important;
+    color: white !important;
 }
 
-.sr-only {
-    color: black;
+.navbar-nav .nav-item .nav-link {
+    color: white !important;
+}
+
+.navbar-nav .nav-item.active .nav-link {
+    color: white !important;
     font-weight: bold;
+    text-decoration: underline;
 }
 
 .custom-form-center {
