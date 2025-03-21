@@ -93,3 +93,7 @@ body {
     text-align: center;
     margin-bottom: 10px;
 }
+
+.big-heading-1 {
+    font-size: 80px;
+}

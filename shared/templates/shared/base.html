@@ -16,9 +16,12 @@
 
 </head>
 
-<body>
+<body class="d-flex flex-column min-vh-100">
+    <main class="flex-grow-1"> <!-- Pushes footer down -->
+
     {% include 'shared/navbar.html' %}
     {% block content %}{% endblock %}
+    </main>
 
     <footer class="my-5 pt-1 text-muted text-center text-small">
         <p class="mb-1">&copy; blood-bank.kg</p>
