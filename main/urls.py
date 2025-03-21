@@ -18,9 +18,9 @@ from django.contrib import admin
 from django.urls import path, include
 
 
-admin.site.site_header = 'blood.gov.kg'
-admin.site.index_title = 'blood.gov.kg'
-admin.site.site_title = 'blood.gov.kg'
+admin.site.site_header = 'blood-bank.kg'
+admin.site.index_title = 'blood-bank.kg'
+admin.site.site_title = 'blood-bank.kg'
 
 urlpatterns = [
     path("admin/", admin.site.urls),

@@ -17,7 +17,7 @@
 
 .navbar {
     margin-top: 20px;
-    background-color: #db4f4f !important;
+    background-color: #d81e05 !important;
     color: white !important;
 }
 
@@ -38,24 +38,13 @@
     border: 1px solid #ccc;
 }
 
-.custom-form-center {
-    margin: 0 auto;
-    width: 100%;
-}
-
-.custom-h2 {
-    padding-top: 0px;
+.custom-form button[type="submit"] {
+    background-color: #006b54 !important;
 }
 
 .custom-form-group {
     padding-bottom: 10px;
     width: 100%;
-}
-
-.custom-form-center input {
-    border-radius: 55px;
-    border: 1px solid #ced4da;
-    padding: 5px 15px;
 }
 
 .success-request-message {
