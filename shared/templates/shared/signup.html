@@ -15,7 +15,7 @@
             <small {% if message.tags %} class="{{ message.tags }}" {% endif %}>{{ message }}</small>
         {% endfor %}
     {% endif %}
-      
+
     <form method="post" novalidate class="custom-form needs-validation">
         {% csrf_token %}
         {% for form in form %}
@@ -31,7 +31,7 @@
         <button type="submit" class="btn btn-primary w-100 py-2">Submit</button>
     </form>
 
-    <p>Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+    <p>Already have an account? <a href="{% url 'login' %}">Log in</a>.</p>
 
     </div>
 </div>
