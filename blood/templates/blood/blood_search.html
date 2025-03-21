@@ -4,10 +4,10 @@
 
 {% block content %}
 
-<div class="py-5 text-center">
-    <h2>blood-bank.kg</h2>
-    <p class="lead">"Let's save lives together."</p>
+<div class="py-4 text-center">
+    <h2>Search</h2>
 </div>
+
 
 <div class="row">
     <div class="col-md-4 order-md-2 mb-4">
@@ -30,20 +30,20 @@
 
     <div class="col-md-8 order-md-1">
         <h4 class="d-flex justify-content-between align-items-center mb-3">
-            <span class="text-muted">Search</span>
+            <span class="text-muted">Filter</span>
             <span class="badge badge-secondary badge-pill">3</span>
         </h4>
 
         <form class="needs-validation" method="get">
 
             <div class="mb-3">
-                <label for="search">Text Query <span class="text-muted"q(Optional)</span></label>
+                <label for="search">Search Query <span class="text-muted">(Optional)</span></label>
                 <input type="text" class="form-control" id="search" name="search" value="{{ search_query }}"
                        placeholder="Search by clinic or blood type">
             </div>
 
             <div class="mb-3">
-                <label for="clinic">Clinic <span class="text-muted">(Optional)</span></label>
+                <label for="clinic">Clinic name <span class="text-muted">(Optional)</span></label>
                 <input type="text" class="form-control" id="clinic" name="clinic" value="{{ clinic_filter }}"
                        placeholder="Filter by clinic">
             </div>

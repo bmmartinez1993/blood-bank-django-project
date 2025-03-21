@@ -2,7 +2,6 @@ from collections import defaultdict
 
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
-from django.http import HttpResponse
 from django.shortcuts import render
 
 from location.models import Region, SubRegion
@@ -10,7 +9,11 @@ from .forms import BloodRequestForm, DonorRegistrationForm
 from .models import ClinicBlood
 
 
-def blood_list(request):
+def home(request):
+    return render(request, 'shared/index.html')
+
+
+def blood_search(request):
     bloods = ClinicBlood.objects.all()
 
     # Number of blood types available and their quantity in all clinics.
@@ -49,7 +52,7 @@ def blood_list(request):
     regions = Region.objects.all()
     subregions = SubRegion.objects.all()
 
-    return render(request, 'blood/blood_list.html', {
+    return render(request, 'blood/blood_search.html', {
         'bloods': bloods,
         'search_query': search_query,
         'clinic_filter': clinic_filter,
