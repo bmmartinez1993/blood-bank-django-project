@@ -29,11 +29,15 @@
     </div>
 
     <div class="col-md-8 order-md-1">
-        <h4 class="mb-3">General search</h4>
+        <h4 class="d-flex justify-content-between align-items-center mb-3">
+            <span class="text-muted">Search</span>
+            <span class="badge badge-secondary badge-pill">3</span>
+        </h4>
+
         <form class="needs-validation" method="get">
 
             <div class="mb-3">
-                <label for="search">Search <span class="text-muted">(Optional)</span></label>
+                <label for="search">Text Query <span class="text-muted"q(Optional)</span></label>
                 <input type="text" class="form-control" id="search" name="search" value="{{ search_query }}"
                        placeholder="Search by clinic or blood type">
             </div>
