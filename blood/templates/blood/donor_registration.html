@@ -6,7 +6,22 @@
   <h2>Register as a Donor</h2>
   <form method="POST">
     {% csrf_token %}
-    {{ form.as_p }}
+
+    <div class="mb-3">
+      <label for="id_blood_type" class="form-label">Blood Type</label>
+      {{ form.blood_type }}
+    </div>
+
+    <div class="mb-3">
+      <label for="id_region" class="form-label">Region</label>
+      {{ form.region }}
+    </div>
+
+    <div class="mb-3">
+      <label for="id_subregion" class="form-label">Subregion</label>
+      {{ form.subregion }}
+    </div>
+
     <button type="submit" class="btn btn-primary">Register as Donor</button>
   </form>
 {% endblock %}
