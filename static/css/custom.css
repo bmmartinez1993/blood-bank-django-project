@@ -88,3 +88,9 @@ body {
     align-items: center;
     text-align: center;
 }
+
+.big-heading {
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 10px;
+}

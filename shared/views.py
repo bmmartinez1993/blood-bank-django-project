@@ -31,7 +31,7 @@ def login_view(request):
             if user is not None:
                 login(request, user)
                 messages.success(request, f'Welcome, {username}!')
-                return redirect('blood_list')
+                return redirect('/')
             else:
                 messages.error(request, 'Invalid credentials')
         else:
