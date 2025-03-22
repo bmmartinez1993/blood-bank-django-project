@@ -3,11 +3,14 @@
 
 {% block content %}
 
-<div class="py-5 text-center home-page">
-    <img src="{% static 'img/heart.jpg' %}" class="img-fluid rounded-1 home-image home-page-img-logo" alt="Give Blood">
+<section id="hero" class="d-flex align-items-center">
+<div class="py-5 container text-center home-page">
+<!--    <img src="{% static 'img/heart.jpg' %}" class="img-fluid rounded-1 home-image home-page-img-logo" alt="Give Blood">-->
     <h1 class="big-heading-1 display-1 text-bold">Give Blood</h1>
     <p class="lead text-muted">Let's save lives together</p>
+    <a href="/" class="home-page-btn scrollto">Become a donor</a>
 </div>
+</section>
 
 
 {% endblock %}
