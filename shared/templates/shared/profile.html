@@ -1,0 +1,61 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}Donor Registration{% endblock %}
+
+{% block content %}
+<div class="py-4 text-center">
+    {% if user.firstname and user.lastname %}
+        <h1 class="big-heading">Welcome, {{ user.firstname }} {{ user.lastname }}!</h1>
+    {% else %}
+        <h1 class="big-heading">Welcome!</h1>
+    {% endif %}
+</div>
+
+<div class="container">
+
+    <h3>Your Blood Requests</h3>
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Status</th>
+            <th scope="col">Location</th>
+            <th scope="col">Blood type</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for blood_request in blood_requests %}
+        <tr>
+            <td>{{ blood_request.created_at }}</td>
+            <td>{{ blood_request.status }}</td>
+            <td>{{ blood_request.region.name }}, {{ blood_request.subregion.name }}</td>
+            <td>{{ blood_request.blood_type }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <h3>Your Donations Requests</h3>
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Status</th>
+            <th scope="col">Location</th>
+            <th scope="col">Blood type</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for donor_registration in donor_registrations %}
+        <tr>
+            <td>{{ donor_registration.created_at }}</td>
+            <td>{{ donor_registration.status }}</td>
+            <td>{{ donor_registration.region.name }}, {{ donor_registration.subregion.name }}</td>
+            <td>{{ donor_registration.blood_type }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -46,3 +46,16 @@ def logout_view(request):
     logout(request)
     messages.success(request, "You have been logged out successfully.")
     return redirect('login')
+
+
+def profile_view(request):
+    blood_requests = request.user.blood_requests.all()
+    donor_registrations = request.user.donor_registrations.all()
+    return render(
+        request,
+        'shared/profile.html',
+        {
+            'user': request.user,
+            'blood_requests': blood_requests,
+            'donor_registrations': donor_registrations
+     })
