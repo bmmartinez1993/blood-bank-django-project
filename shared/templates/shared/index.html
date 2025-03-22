@@ -5,12 +5,13 @@
 
 <section id="hero" class="d-flex align-items-center">
 <div class="py-5 container text-center home-page">
-<!--    <img src="{% static 'img/heart.jpg' %}" class="img-fluid rounded-1 home-image home-page-img-logo" alt="Give Blood">-->
     <h1 class="big-heading-1 display-1 text-bold">Give Blood</h1>
-    <p class="lead text-muted">Let's save lives together</p>
-    <a href="/" class="home-page-btn scrollto">Become a donor</a>
+    <p class="lead">Let's save lives together</p>
+    <div class="d-flex justify-content-center gap-3">
+      <a href="{% url 'donor_registration' %}" class="btn home-page-btn scrollto">Become a donor</a>
+      <a href="/" class="btn home-page-btn">Learn more</a>
+    </div>
 </div>
 </section>
-
 
 {% endblock %}
