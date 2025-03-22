@@ -45,6 +45,12 @@ body {
     text-decoration: underline;
 }
 
+.home-page-img-logo {
+    width: 10%;
+    height: 10%;
+    object-fit: cover;
+}
+
 .custom-select {
     display: inline-block;
     width: 100%;
@@ -96,4 +102,15 @@ body {
 
 .big-heading-1 {
     font-size: 80px;
+}
+
+.index-container {
+    max-width: 1180px;
+    margin: 24px auto;
+
+}
+
+.h-250 { height: 250px; }
+@media (min-width: 768px) {
+  .h-md-250 { height: 250px; }
 }
