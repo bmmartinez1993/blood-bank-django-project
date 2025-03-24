@@ -9,10 +9,6 @@ from .forms import BloodRequestForm, DonorRegistrationForm
 from .models import ClinicBlood
 
 
-def home(request):
-    return render(request, 'shared/index.html')
-
-
 def blood_search(request):
     bloods = ClinicBlood.objects.all()
 

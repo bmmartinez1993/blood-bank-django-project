@@ -7,6 +7,14 @@ from django.shortcuts import render, redirect
 from .forms import SignUpForm
 
 
+def home_page_view(request):
+    return render(request, 'shared/index.html')
+
+
+def eligibility_page_view(request):
+    return render(request, 'shared/eligibility.html')
+
+
 def signup_view(request):
     if request.method == "POST":
         form = SignUpForm(request.POST)
