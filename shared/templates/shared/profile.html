@@ -32,7 +32,9 @@
             <td>{{ blood_request.blood_type }}</td>
         </tr>
         {% empty %}
-            <p class="info-message">You don't have any requests.</p>
+            <div class="alert alert-warning text-center" role="alert">
+                <h6 class="">You don't have any requests.</h6>
+            </div>
         {% endfor %}
         </tbody>
     </table>
@@ -56,7 +58,9 @@
             <td>{{ donor_registration.blood_type }}</td>
         </tr>
         {% empty %}
-            <p class="info-message">You don't have any requests.</p>
+            <div class="alert alert-warning text-center" role="alert">
+                <h6 class="">You don't have any requests.</h6>
+            </div>
         {% endfor %}
         </tbody>
     </table>
