@@ -95,9 +95,9 @@ class DonationDetails(models.Model):
         null=True,
         blank=True
     )
-    clinic = models.ForeignKey(Clinic, on_delete=models.CASCADE, related_name='donation_details')
-    donation_date = models.DateField()
-    donation_time = models.TimeField()
+    appointment_clinic = models.ForeignKey(Clinic, on_delete=models.CASCADE, related_name='donation_details')
+    appointment_date = models.DateField()
+    appointment_time = models.TimeField()
     description = models.TextField(
         blank=True,
         null=True,
@@ -105,16 +105,51 @@ class DonationDetails(models.Model):
     )
 
     def __str__(self):
-        return f"{self.clinic.name} on {self.donation_date} at {self.donation_time}"
+        return f"{self.appointment_clinic.name} on {self.appointment_date} at {self.appointment_time}"
 
     def clean(self):
         if self.donor_registration and self.donor_registration.status == 'Rejected' and not self.description:
             raise ValidationError("Description is required when status is 'Rejected'.")
 
-        if self.clinic and self.donation_time:
+        if self.clinic and self.appointment_date:
             if self.donor_registration and self.donor_registration.status == 'Pending':
                 raise ValidationError("Status cannot be 'Pending' when clinic and time are provided.")
 
     class Meta:
         verbose_name = "Donation Detail"
         verbose_name_plural = "Donation Details"
+
+
+class BloodRequestDetails(models.Model):
+    blood_request = models.OneToOneField(
+        BloodRequest,
+        on_delete=models.CASCADE,
+        related_name='blood_request_details',
+        null=True,
+        blank=True
+    )
+    pickup_clinic = models.ForeignKey(Clinic, on_delete=models.CASCADE, related_name='blood_request_details')
+    pickup_date = models.DateField()
+    pickup_time = models.TimeField()
+    description = models.TextField(
+        blank=True,
+        null=True,
+        help_text="If the request is rejected, please provide a description."
+    )
+
+    def __str__(self):
+        return f"{self.pickup_clinic.name} on {self.pickup_date} at {self.pickup_time}"
+
+    def clean(self):
+        # If the blood request is rejected, description is required
+        if self.blood_request and self.blood_request.status == 'Rejected' and not self.description:
+            raise ValidationError("Description is required when the request is 'Rejected'.")
+
+        # If pickup clinic and pickup time are provided, status cannot be 'Pending'
+        if self.pickup_clinic and self.pickup_time:
+            if self.blood_request and self.blood_request.status == 'Pending':
+                raise ValidationError("Status cannot be 'Pending' when pickup clinic and time are provided.")
+
+    class Meta:
+        verbose_name = "Blood Request Pickup Detail"
+        verbose_name_plural = "Blood Request Pickup Details"

@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django import forms
 
-from .models import BloodRequest, DonorRegistration, DonationDetails
+from .models import BloodRequest, DonorRegistration, DonationDetails, BloodRequestDetails
 from .models import ClinicBlood
 
 
@@ -22,16 +22,25 @@ class ClinicBloodAdmin(admin.ModelAdmin):
     clinic_subregion.short_description = 'Clinic Subregion'
 
 
+class _BloodRequestDetailsInline(admin.StackedInline):
+    model = BloodRequestDetails
+    extra = 1
+    fields = ('pickup_clinic', 'pickup_date', 'pickup_time', 'description')
+    verbose_name = "Pickup Details"
+
+
 class BloodRequestAdmin(admin.ModelAdmin):
     list_display = ['uuid', 'user', 'blood_type', 'quantity', 'status', 'created_at']
     list_filter = ['status', 'blood_type', 'region', 'subregion']
     search_fields = ['uuid', 'user__username', 'blood_type', 'region', 'subregion']
+    inlines = [_BloodRequestDetailsInline]
 
 
 class _DonationDetailsInline(admin.StackedInline):
     model = DonationDetails
     extra = 1
-    fields = ('clinic', 'donation_date', 'donation_time', 'description')
+    fields = ('appointment_clinic', 'appointment_date', 'appointment_time', 'description')
+    verbose_name = "Appointment Details"
 
 
 class DonorRegistrationAdmin(admin.ModelAdmin):
