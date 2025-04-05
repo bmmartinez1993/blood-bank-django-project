@@ -33,28 +33,30 @@
                         <table class="table table-striped">
                             <thead>
                             <tr>
-                                <th scope="col">#</th>
-                                <th scope="col">Date</th>
+                                <th scope="col">ID</th>
                                 <th scope="col">Status</th>
                                 <th scope="col">Blood</th>
                                 <th scope="col">Location</th>
-                                <th scope="col">Appointment Details</th>
+                                <th scope="col">Submission date</th>
+                                <th scope="col">Pickup Details</th>
                             </tr>
                             </thead>
                             <tbody>
                                 {% for blood_request in blood_requests %}
                                     <tr>
-                                        <td>{{ blood_request.uuid }}</td>
-                                        <td>{{ blood_request.created_at }}</td>
+                                        <td title="{{ blood_request.uuid }}">
+                                            {{ blood_request.uuid|stringformat:"s"|slice:":8" }}
+                                        </td>
                                         <td>{{ blood_request.status }}</td>
                                         <td>{{ blood_request.blood_type }}</td>
                                         <td>{{ blood_request.region.name }}, {{ blood_request.subregion.name }}</td>
+                                        <td>{{ blood_request.created_at }}</td>
                                         {% if blood_request.status == "Approved" %}
                                             <td>
                                                 <div class="d-flex flex-column">
                                                     <span><b>Clinic:</b> {{ blood_request.blood_request_details.pickup_clinic.name }}</span>
                                                     <span><b>Address:</b> {{ blood_request.blood_request_details.pickup_clinic.address }}</span>
-                                                    <span><b>Time:</b> {{ blood_request.blood_request_details.pickup_date }} | {{ blood_request.blood_request_details.pickup_time }}</span>
+                                                    <span><b>Time:</b> {{ blood_request.blood_request_details.pickup_date }}, {{ blood_request.blood_request_details.pickup_time }}</span>
                                                     <span>
                                                         <b>Location:</b>
                                                         <a href="https://www.google.com/maps?q={{ blood_request.blood_request_details.pickup_clinic.latitude }},{{ blood_request.blood_request_details.pickup_clinic.longitude }}" target="_blank">
@@ -87,28 +89,30 @@
                         <table class="table table-striped">
                             <thead>
                             <tr>
-                                <th scope="col">#</th>
-                                <th scope="col">Date</th>
+                                <th scope="col">ID</th>
                                 <th scope="col">Status</th>
                                 <th scope="col">Blood</th>
                                 <th scope="col">Location</th>
+                                <th scope="col">Submission date</th>
                                 <th scope="col">Appointment Details</th>
                             </tr>
                             </thead>
                             <tbody>
                                 {% for donor_registration in donor_registrations %}
                                     <tr>
-                                        <td>{{ donor_registration.uuid }}</td>
-                                        <td>{{ donor_registration.created_at }}</td>
+                                        <td title="{{ donor_registration.uuid }}">
+                                            {{ donor_registration.uuid|stringformat:"s"|slice:":8" }}
+                                        </td>
                                         <td>{{ donor_registration.status }}</td>
                                         <td>{{ donor_registration.blood_type }}</td>
                                         <td>{{ donor_registration.region.name }}, {{ donor_registration.subregion.name }}</td>
+                                       <td>{{ donor_registration.created_at }}</td>
                                         {% if donor_registration.status == "Approved" %}
                                             <td>
                                                 <div class="d-flex flex-column">
                                                     <span><b>Clinic:</b> {{ donor_registration.donation_details.appointment_clinic.name }}</span>
                                                     <span><b>Address:</b> {{ donor_registration.donation_details.appointment_clinic.address }}</span>
-                                                    <span><b>Time:</b> {{ donor_registration.donation_details.appointment_date }} | {{ donor_registration.donation_details.appointment_time }}</span>
+                                                    <span><b>Time:</b> {{ donor_registration.donation_details.appointment_date }}, {{ donor_registration.donation_details.appointment_time }}</span>
                                                     <span>
                                                         <b>Location:</b>
                                                         <a href="https://www.google.com/maps?q={{ donor_registration.donation_details.appointment_clinic.latitude }},{{ donor_registration.donation_details.appointment_clinic.longitude }}" target="_blank">
