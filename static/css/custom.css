@@ -139,29 +139,6 @@ body {
     width: 100%;
 }
 
-.success-request-message {
-    color: green;
-    font-weight: bold;
-    background-color: #d4edda;
-    border-color: #c3e6cb;
-    padding: 30px;
-    margin: 20px 0 20px 0;
-    border-radius: 10px;
-    align-items: center;
-    text-align: center;
-}
-
-.info-message {
-    font-weight: bold;
-    background-color: #fae475;
-    border-color: #f5c6cb;
-    padding: 30px;
-    margin: 20px 0 20px 0;
-    border-radius: 10px;
-    align-items: center;
-    text-align: center;
-}
-
 .big-heading {
     font-size: 3rem;
     text-align: center;

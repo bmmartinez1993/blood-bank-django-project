@@ -3,10 +3,11 @@ from collections import defaultdict
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.shortcuts import render
+from django.contrib import messages
 
 from location.models import Region, SubRegion
 from .forms import BloodRequestForm, DonorRegistrationForm
-from .models import ClinicBlood
+from .models import ClinicBlood, DonorRegistration
 
 
 def blood_search(request):
@@ -71,7 +72,12 @@ def blood_request(request):
             blood_request = form.save(commit=False)
             blood_request.user = request.user
             blood_request.save()
-            return render(request, 'blood/blood_request_success.html')
+            context = {
+                'status': 'submitted',
+                'message': "Your blood request was submitted successfully. We'll review it soon!",
+                'alert_type': 'success',
+            }
+            return render(request, 'blood/status.html', context)
     else:
         form = BloodRequestForm()
     return render(request, 'blood/blood_request.html', {'form': form})
@@ -79,13 +85,31 @@ def blood_request(request):
 
 @login_required(login_url='/login/')
 def donor_registration(request):
+    # Check if user already has a pending donor registration
+    existing_request = DonorRegistration.objects.filter(user=request.user, status='Pending').first()
+
+    if existing_request:
+        context = {
+            'status': 'pending',
+            'message': "You have already submitted a donor registration request. Please wait for approval.",
+            'alert_type': 'warning',  # could be: success, info, warning, danger
+        }
+        return render(request, 'blood/status.html', context)
+
     if request.method == 'POST':
         form = DonorRegistrationForm(request.POST)
         if form.is_valid():
             donor_registration = form.save(commit=False)
             donor_registration.user = request.user
+            donor_registration.status = 'Pending'
             donor_registration.save()
-            return render(request, 'blood/donor_registration_success.html')
+            context = {
+                'status': 'submitted',
+                'message': "Your donor registration was submitted successfully. We'll review it soon!",
+                'alert_type': 'success',
+            }
+            return render(request, 'blood/status.html', context)
     else:
         form = DonorRegistrationForm()
+
     return render(request, 'blood/donor_registration.html', {'form': form})
