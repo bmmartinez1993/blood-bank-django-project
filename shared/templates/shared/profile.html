@@ -68,8 +68,15 @@
                         {% if donor_registration.status == "Approved" %}
                             <td>
                                 <div class="d-flex flex-column">
-                                    <span><b>Address:</b> {{ donor_registration.donation_details.clinic.name }}</span>
+                                    <span><b>Clinic:</b> {{ donor_registration.donation_details.clinic.name }}</span>
+                                    <span><b>Address:</b> {{ donor_registration.donation_details.clinic.address }}</span>
                                     <span><b>Time:</b> {{ donor_registration.donation_details.donation_date}} | {{donor_registration.donation_details.donation_time }}</span>
+                                    <span>
+                                        <b>Location:</b>
+                                        <a href="https://www.google.com/maps?q={{ donor_registration.donation_details.clinic.latitude }},{{ donor_registration.donation_details.clinic.longitude }}" target="_blank">
+                                            View on Google Maps
+                                        </a>
+                                    </span>
                                 </div>
                             </td>
                         {% else %}
