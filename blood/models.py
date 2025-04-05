@@ -1,3 +1,5 @@
+import uuid
+
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
 from django.db import models
@@ -41,6 +43,7 @@ class BloodRequest(models.Model):
     subregion = models.ForeignKey(SubRegion, on_delete=models.CASCADE, related_name='blood_requests')
     status = models.CharField(max_length=20, default='Pending', choices=BLOOD_REQUEST_STATUS)
     created_at = models.DateTimeField(default=timezone.now)
+    uuid = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
 
     def __str__(self):
         return f"{self.user.username} - {self.blood_type} - {self.status}"
@@ -65,6 +68,7 @@ class DonorRegistration(models.Model):
     subregion = models.ForeignKey(SubRegion, on_delete=models.CASCADE, related_name='donor_registrations')
     status = models.CharField(max_length=20, default='Pending', choices=BLOOD_DONATION_STATUS)
     created_at = models.DateTimeField(default=timezone.now)
+    uuid = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
 
     def __str__(self):
         return f"{self.user.username} | {self.blood_type} | {self.status}"

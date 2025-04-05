@@ -23,9 +23,9 @@ class ClinicBloodAdmin(admin.ModelAdmin):
 
 
 class BloodRequestAdmin(admin.ModelAdmin):
-    list_display = ['user', 'blood_type', 'quantity', 'status', 'created_at']
+    list_display = ['uuid', 'user', 'blood_type', 'quantity', 'status', 'created_at']
     list_filter = ['status', 'blood_type', 'region', 'subregion']
-    search_fields = ['user__username', 'blood_type', 'region', 'subregion']
+    search_fields = ['uuid', 'user__username', 'blood_type', 'region', 'subregion']
 
 
 class _DonationDetailsInline(admin.StackedInline):
@@ -35,9 +35,9 @@ class _DonationDetailsInline(admin.StackedInline):
 
 
 class DonorRegistrationAdmin(admin.ModelAdmin):
-    list_display = ('user', 'blood_type', 'region', 'subregion', 'status', 'donation_details', 'created_at')
+    list_display = ('uuid', 'user', 'blood_type', 'region', 'subregion', 'status', 'donation_details', 'created_at')
     list_filter = ('status', 'blood_type', 'region', 'subregion')
-    search_fields = ('user__username', 'user__email', 'blood_type')
+    search_fields = ('uuid', 'user__username', 'user__email', 'blood_type')
     inlines = [_DonationDetailsInline]
 
 
