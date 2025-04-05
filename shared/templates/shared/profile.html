@@ -11,108 +11,130 @@
     {% endif %}
 </div>
 
-<div class="custom-container">
+<div class="container">
+    <!-- Nav tabs -->
+    <ul class="nav nav-tabs" id="myTab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <a class="nav-link active" id="blood-requests-tab" data-bs-toggle="tab" href="#blood-requests" role="tab" aria-controls="blood-requests" aria-selected="true">Blood Requests</a>
+        </li>
+        <li class="nav-item" role="presentation">
+            <a class="nav-link" id="donation-requests-tab" data-bs-toggle="tab" href="#donation-requests" role="tab" aria-controls="donation-requests" aria-selected="false">Donation Requests</a>
+        </li>
+    </ul>
 
-    <h3>Your Blood Requests</h3>
-    {% if blood_requests %}
-        <table class="table table-striped">
-            <thead>
-            <tr>
-                <th scope="col">#</th>
-                <th scope="col">Date</th>
-                <th scope="col">Status</th>
-                <th scope="col">Blood type</th>
-                <th scope="col">Location</th>
-                <th scope="col">Appointment details</th>
-            </tr>
-            </thead>
-            <tbody>
-                {% for blood_request in blood_requests %}
-                    <tr>
-                        <td>{{ blood_request.uuid }}</td>
-                        <td>{{ blood_request.created_at }}</td>
-                        <td>{{ blood_request.status }}</td>
-                        <td>{{ blood_request.blood_type }}</td>
-                        <td>{{ blood_request.region.name }}, {{ blood_request.subregion.name }}</td>
-                        {% if blood_request.status == "Approved" %}
-                            <td>
-                                <div class="d-flex flex-column">
-                                    <span><b>Clinic:</b> {{ blood_request.blood_request_details.pickup_clinic.name }}</span>
-                                    <span><b>Address:</b> {{ blood_request.blood_request_details.pickup_clinic.address }}</span>
-                                    <span><b>Time:</b> {{ blood_request.blood_request_details.pickup_date }} | {{ blood_request.blood_request_details.pickup_time }}</span>
-                                    <span>
-                                        <b>Location:</b>
-                                        <a href="https://www.google.com/maps?q={{ blood_request.blood_request_details.pickup_clinic.latitude }},{{ blood_request.blood_request_details.pickup_clinic.longitude }}" target="_blank">
-                                            View on Google Maps
-                                        </a>
-                                    </span>
-                                </div>
-                            </td>
-                        {% else %}
-                            <td>No appointment details available yet.</td>
-                        {% endif %}
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    {% else %}
-        <div class="alert alert-warning text-center" role="alert">
-            <h6 class="mb-0">You don't have any requests.</h6>
+    <!-- Tab content -->
+    <div class="tab-content mt-3" id="myTabContent">
+
+        <!-- Blood Requests Tab -->
+        <div class="tab-pane fade show active" id="blood-requests" role="tabpanel" aria-labelledby="blood-requests-tab">
+            {% if blood_requests %}
+                <div class="card">
+                    <div class="card-body">
+                        <table class="table table-striped">
+                            <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Date</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Blood</th>
+                                <th scope="col">Location</th>
+                                <th scope="col">Appointment Details</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                                {% for blood_request in blood_requests %}
+                                    <tr>
+                                        <td>{{ blood_request.uuid }}</td>
+                                        <td>{{ blood_request.created_at }}</td>
+                                        <td>{{ blood_request.status }}</td>
+                                        <td>{{ blood_request.blood_type }}</td>
+                                        <td>{{ blood_request.region.name }}, {{ blood_request.subregion.name }}</td>
+                                        {% if blood_request.status == "Approved" %}
+                                            <td>
+                                                <div class="d-flex flex-column">
+                                                    <span><b>Clinic:</b> {{ blood_request.blood_request_details.pickup_clinic.name }}</span>
+                                                    <span><b>Address:</b> {{ blood_request.blood_request_details.pickup_clinic.address }}</span>
+                                                    <span><b>Time:</b> {{ blood_request.blood_request_details.pickup_date }} | {{ blood_request.blood_request_details.pickup_time }}</span>
+                                                    <span>
+                                                        <b>Location:</b>
+                                                        <a href="https://www.google.com/maps?q={{ blood_request.blood_request_details.pickup_clinic.latitude }},{{ blood_request.blood_request_details.pickup_clinic.longitude }}" target="_blank">
+                                                            View on Maps
+                                                        </a>
+                                                    </span>
+                                                </div>
+                                            </td>
+                                        {% else %}
+                                            <td>No appointment details available yet.</td>
+                                        {% endif %}
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            {% else %}
+                <div class="alert alert-warning text-center" role="alert">
+                    <h6 class="mb-0">You don't have any blood requests.</h6>
+                </div>
+            {% endif %}
         </div>
-    {% endif %}
+
+        <!-- Donation Requests Tab -->
+        <div class="tab-pane fade" id="donation-requests" role="tabpanel" aria-labelledby="donation-requests-tab">
+            {% if donor_registrations %}
+                <div class="card">
+                    <div class="card-body">
+                        <table class="table table-striped">
+                            <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Date</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Blood</th>
+                                <th scope="col">Location</th>
+                                <th scope="col">Appointment Details</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                                {% for donor_registration in donor_registrations %}
+                                    <tr>
+                                        <td>{{ donor_registration.uuid }}</td>
+                                        <td>{{ donor_registration.created_at }}</td>
+                                        <td>{{ donor_registration.status }}</td>
+                                        <td>{{ donor_registration.blood_type }}</td>
+                                        <td>{{ donor_registration.region.name }}, {{ donor_registration.subregion.name }}</td>
+                                        {% if donor_registration.status == "Approved" %}
+                                            <td>
+                                                <div class="d-flex flex-column">
+                                                    <span><b>Clinic:</b> {{ donor_registration.donation_details.appointment_clinic.name }}</span>
+                                                    <span><b>Address:</b> {{ donor_registration.donation_details.appointment_clinic.address }}</span>
+                                                    <span><b>Time:</b> {{ donor_registration.donation_details.appointment_date }} | {{ donor_registration.donation_details.appointment_time }}</span>
+                                                    <span>
+                                                        <b>Location:</b>
+                                                        <a href="https://www.google.com/maps?q={{ donor_registration.donation_details.appointment_clinic.latitude }},{{ donor_registration.donation_details.appointment_clinic.longitude }}" target="_blank">
+                                                            View on Maps
+                                                        </a>
+                                                    </span>
+                                                </div>
+                                            </td>
+                                        {% else %}
+                                            <td>No appointment details available yet.</td>
+                                        {% endif %}
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            {% else %}
+                <div class="alert alert-warning text-center" role="alert">
+                    <h6 class="mb-0">You don't have any donation requests.</h6>
+                </div>
+            {% endif %}
+        </div>
+    </div>
 </div>
 
-<div class="custom-container">
-
-    <h3>Your Donation Requests</h3>
-    {% if donor_registrations %}
-        <table class="table table-striped">
-            <thead>
-            <tr>
-                <th scope="col">#</th>
-                <th scope="col">Date</th>
-                <th scope="col">Status</th>
-                <th scope="col">Blood type</th>
-                <th scope="col">Location</th>
-                <th scope="col">Appointment details</th>
-            </tr>
-            </thead>
-            <tbody>
-                {% for donor_registration in donor_registrations %}
-                    <tr>
-                        <td>{{ donor_registration.uuid }}</td>
-                        <td>{{ donor_registration.created_at }}</td>
-                        <td>{{ donor_registration.status }}</td>
-                        <td>{{ donor_registration.blood_type }}</td>
-                        <td>{{ donor_registration.region.name }}, {{ donor_registration.subregion.name }}</td>
-                        {% if donor_registration.status == "Approved" %}
-                            <td>
-                                <div class="d-flex flex-column">
-                                    <span><b>Clinic:</b> {{ donor_registration.donation_details.appointment_clinic.name }}</span>
-                                    <span><b>Address:</b> {{ donor_registration.donation_details.appointment_clinic.address }}</span>
-                                    <span><b>Time:</b> {{ donor_registration.donation_details.appointment_date }} | {{ donor_registration.donation_details.appointment_time }}</span>
-                                    <span>
-                                        <b>Location:</b>
-                                        <a href="https://www.google.com/maps?q={{ donor_registration.donation_details.appointment_clinic.latitude }},{{ donor_registration.donation_details.appointment_clinic.longitude }}" target="_blank">
-                                            View on Google Maps
-                                        </a>
-                                    </span>
-                                </div>
-                            </td>
-                        {% else %}
-                            <td>No appointment details available yet.</td>
-                        {% endif %}
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    {% else %}
-        <div class="alert alert-warning text-center" role="alert">
-            <h6 class="mb-0">You don't have any requests.</h6>
-        </div>
-    {% endif %}
-
-</div>
 
 
 {% endblock %}

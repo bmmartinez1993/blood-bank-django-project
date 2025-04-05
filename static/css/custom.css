@@ -1,3 +1,6 @@
+/* Custom CSS for the website */
+
+/* Font Face */
 @font-face {
     font-family: 'ProductSans';
     src: url('/static/font/ProductSans-Regular.ttf') format('truetype');
@@ -19,15 +22,27 @@
     font-style: italic;
 }
 
-.custom-container {
-        max-width: 70%;
-        margin: 0 auto;
-    }
-
+/* Global Styles */
 body {
     font-family: 'ProductSans', sans-serif;
 }
 
+.custom-container {
+    max-width: 70%;
+    margin: 0 auto;
+}
+
+.big-heading {
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.big-heading-1 {
+    font-size: 80px;
+}
+
+/* Navbar */
 .navbar {
     background-color: #d81e05 !important;
     backdrop-filter: blur(5px);
@@ -60,6 +75,9 @@ body {
 .navbar-toggler-icon {
     filter: invert(1);
 }
+
+
+/* Custom style for index page */
 
 #hero {
   width: 100%;
@@ -113,6 +131,12 @@ body {
   text-decoration: none;
 }
 
+.index-container {
+    max-width: 1180px;
+    margin: 24px auto;
+}
+
+/* Custom Form */
 .custom-select {
     display: inline-block;
     width: 100%;
@@ -140,23 +164,19 @@ body {
     width: 100%;
 }
 
-.big-heading {
-    font-size: 3rem;
-    text-align: center;
-    margin-bottom: 10px;
+/* Custom style for tab in profile page */
+.nav-tabs .nav-link {
+    color: #ff5733;
 }
 
-.big-heading-1 {
-    font-size: 80px;
+.nav-tabs .nav-link.active {
+    color: #ff5733;
 }
 
-.index-container {
-    max-width: 1180px;
-    margin: 24px auto;
 
-}
-
+/* Responsive Design */
 .h-250 { height: 250px; }
 @media (min-width: 768px) {
   .h-md-250 { height: 250px; }
 }
+
