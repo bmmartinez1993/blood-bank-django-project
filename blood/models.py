@@ -54,11 +54,6 @@ class BloodRequest(models.Model):
     class Meta:
         verbose_name = "Blood Request"
         verbose_name_plural = "Blood Requests"
-        constraints = [
-            models.UniqueConstraint(
-                fields=['user'], condition=Q(status='Pending'), name='unique_pending_blood_request'
-            )
-        ]
 
 
 class DonorRegistration(models.Model):
