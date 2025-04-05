@@ -14,6 +14,7 @@
 <div class="container">
 
     <h3>Your Blood Requests</h3>
+    {% for blood_request in blood_requests %}
     <table class="table table-striped">
         <thead>
         <tr>
@@ -24,18 +25,20 @@
         </tr>
         </thead>
         <tbody>
-        {% for blood_request in blood_requests %}
         <tr>
             <td>{{ blood_request.created_at }}</td>
             <td>{{ blood_request.status }}</td>
             <td>{{ blood_request.region.name }}, {{ blood_request.subregion.name }}</td>
             <td>{{ blood_request.blood_type }}</td>
         </tr>
+        {% empty %}
+            <p class="info-message">You don't have any requests.</p>
         {% endfor %}
         </tbody>
     </table>
 
     <h3>Your Donations Requests</h3>
+    {% for donor_registration in donor_registrations %}
     <table class="table table-striped">
         <thead>
         <tr>
@@ -46,13 +49,14 @@
         </tr>
         </thead>
         <tbody>
-        {% for donor_registration in donor_registrations %}
         <tr>
             <td>{{ donor_registration.created_at }}</td>
             <td>{{ donor_registration.status }}</td>
             <td>{{ donor_registration.region.name }}, {{ donor_registration.subregion.name }}</td>
             <td>{{ donor_registration.blood_type }}</td>
         </tr>
+        {% empty %}
+            <p class="info-message">You don't have any requests.</p>
         {% endfor %}
         </tbody>
     </table>
