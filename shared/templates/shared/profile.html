@@ -14,7 +14,6 @@
 <div class="container">
 
     <h3>Your Blood Requests</h3>
-    {% for blood_request in blood_requests %}
     <table class="table table-striped">
         <thead>
         <tr>
@@ -24,6 +23,8 @@
             <th scope="col">Blood type</th>
         </tr>
         </thead>
+
+        {% for blood_request in blood_requests %}
         <tbody>
         <tr>
             <td>{{ blood_request.created_at }}</td>
@@ -35,12 +36,11 @@
             <div class="alert alert-warning text-center" role="alert">
                 <h6 class="">You don't have any requests.</h6>
             </div>
-        {% endfor %}
         </tbody>
+        {% endfor %}
     </table>
 
     <h3>Your Donations Requests</h3>
-    {% for donor_registration in donor_registrations %}
     <table class="table table-striped">
         <thead>
         <tr>
@@ -48,21 +48,33 @@
             <th scope="col">Status</th>
             <th scope="col">Location</th>
             <th scope="col">Blood type</th>
+            <th scope="col">Appointment details</th>
         </tr>
         </thead>
+        {% for donor_registration in donor_registrations %}
         <tbody>
         <tr>
             <td>{{ donor_registration.created_at }}</td>
             <td>{{ donor_registration.status }}</td>
             <td>{{ donor_registration.region.name }}, {{ donor_registration.subregion.name }}</td>
             <td>{{ donor_registration.blood_type }}</td>
+            {% if donor_registration.donation_details %}
+                <td>
+                    <div class="d-flex flex-column">
+                        <span><b>Address:</b> {{ donor_registration.donation_details.clinic.name }}</span>
+                        <span><b>Time:</b> {{ donor_registration.donation_details.donation_date}} | {{donor_registration.donation_details.donation_time }}</span>
+                    </div>
+                </td>
+            {% else %}
+                <td>No appointment details available yet.</td>
+            {% endif %}
         </tr>
         {% empty %}
             <div class="alert alert-warning text-center" role="alert">
                 <h6 class="">You don't have any requests.</h6>
             </div>
-        {% endfor %}
         </tbody>
+        {% endfor %}
     </table>
 </div>
 
