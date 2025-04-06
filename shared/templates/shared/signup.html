@@ -3,7 +3,6 @@
 {% block title %}Signup{% endblock %}
 
 {% block content %}
-
 <div class="py-4 text-center">
     <h1 class="big-heading">Sign Up</h1>
 </div>
@@ -12,20 +11,24 @@
   <div style="width: 100%;">
     {% if messages %}
         {% for message in messages %}
-            <small {% if message.tags %} class="{{ message.tags }}" {% endif %}>{{ message }}</small>
+            <div class="alert alert-warning" role="alert">
+                <h6 class="mb-0" {% if message.tags %} class="{{ message.tags }}" {% endif %}>{{ message }}</h6>
+            </div>
         {% endfor %}
     {% endif %}
 
     <form method="post" novalidate class="custom-form needs-validation">
         {% csrf_token %}
-        {% for form in form %}
+        {% for field in form %}
             <div class="custom-form-group">
-                {{ form.label_tag }}
-                {{ form }}
-                {% if form.help_text %}
-                    <small class="form-text text-muted">{{ form.help_text }}</small>
+                {{ field.label_tag }}
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small class="form-text text-muted">{{ field.help_text }}</small>
                 {% endif %}
-                <small class="text-danger">{{ form.errors|striptags }}</small>
+
+                <small class="text-danger">{{ field.errors|striptags }}</small>
             </div>
         {% endfor %}
         <button type="submit" class="btn btn-lg btn-success text-white w-100 py-2">Submit</button>

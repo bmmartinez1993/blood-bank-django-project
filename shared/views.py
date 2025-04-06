@@ -19,7 +19,7 @@ def signup_view(request):
     if request.method == "POST":
         form = SignUpForm(request.POST)
         if form.is_valid():
-            messages.success(request, 'Account created successfully')
+            messages.success(request, 'Account created successfully.')
             form.save()
             context = {
                 'message': "Your account has been created successfully.",
@@ -28,6 +28,8 @@ def signup_view(request):
                 'action': 'Login to account',
             }
             return render(request, 'shared/status.html', context)
+        else:
+            messages.error(request, 'Please fill the form correctly.')
 
     else:
         form = SignUpForm()
@@ -48,9 +50,9 @@ def login_view(request):
                 messages.success(request, f'Welcome, {username}!')
                 return redirect('/')
             else:
-                messages.error(request, 'Invalid credentials')
+                messages.error(request, 'Invalid credentials. Please try again.')
         else:
-            messages.error(request, 'Please correct the error below.')
+            messages.error(request, 'Invalid credentials. Please try again.')
     else:
         form = AuthenticationForm()
 
