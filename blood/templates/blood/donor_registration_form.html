@@ -7,44 +7,217 @@
     <h1 class="big-heading">Blood Donation Form</h1>
 </div>
 
-<div class="container">
+<div class="container d-flex justify-content-center">
+    <div style="width: 100%;">
 
-    <form class="custom-form" method="POST">
-      {% csrf_token %}
+        <form class="custom-form" method="POST">
+          {% csrf_token %}
 
-      <!-- Step 1: Blood Type -->
-      <div id="step-1" class="form-step">
-        <div class="mb-3">
-          <label for="id_blood_type" class="form-label">Blood Type</label>
-          {{ form.blood_type }}
-        </div>
-        <button type="button" class="btn btn-success text-white" onclick="nextStep(2)">Next</button>
-      </div>
+            <div id="step-1" class="form-step">
+                <h1>What is your date of birth?</h1>
+                <p>You must be between 17 and 65 years to donate for the first time, you can register to be a donor from 16 years.</p>
 
-      <!-- Step 2: Region -->
-      <div id="step-2" class="form-step" style="display: none;">
-        <div class="mb-3">
-          <label for="id_region" class="form-label">Region</label>
-          {{ form.region }}
-        </div>
-        <button type="button" class="btn btn-secondary" onclick="previousStep(1)">Previous</button>
-        <button type="button" class="btn btn-success text-white" onclick="nextStep(3)">Next</button>
-      </div>
+                <div class="mb-3">
+                  <input type="date" class="form-control" id="birthdate" name="birthdate" max="{{ today }}" required oninput="validateStep(1)">
+                </div>
 
-      <!-- Step 3: Subregion -->
-      <div id="step-3" class="form-step" style="display: none;">
-        <div class="mb-3">
-          <label for="id_subregion" class="form-label">Subregion</label>
-          {{ form.subregion }}
-        </div>
-        <button type="button" class="btn btn-secondary" onclick="previousStep(2)">Previous</button>
-        <button type="submit" class="btn btn-success text-white">Submit</button>
-      </div>
+                <div class="mb-3">
+                    <div class="card shadow-sm">
+                        <div class="card-header">
+                            If you are female and under 20 years of age
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">Please note that if you are female and under 20 years of age, you may only donate blood if your estimated blood volume is over 3500ml.
+                            <a href="https://reference.medscape.com/calculator/648/estimated-blood-volume" target="_blank">Calculate your blood volume</a>.</p>
+                        </div>
+                    </div>
+                </div>
 
-    </form>
+                <button type="button" class="btn btn-success btn-lg text-white w-100" onclick="nextStep(2)" id="continue-1" disabled>Continue</button>
+            </div>
+
+            <div id="step-2" class="form-step" style="display: none;">
+                <h1>What is your name?</h1>
+                <p>
+                    Please enter your <b>full name</b> as it appears on your ID. <br>
+                    If you are registering for another person, please input their names.
+                </p>
+
+                <div class="mb-3">
+                    <input type="text" class="form-control" id="id_first_name" name="first_name" required oninput="validateStep(2)">
+                </div>
+
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-danger btn-lg w-25" onclick="previousStep(1)">Back</button>
+                  <button type="button" class="btn btn-success btn-lg text-white w-75" onclick="nextStep(3)" id="continue-2" disabled>Continue</button>
+                </div>
+            </div>
+
+            <div id="step-3" class="form-step" style="display: none;">
+                <h1>What is your phone number?</h1>
+                <p>
+                    We may need to contact you to confirm your appointment or for any other important information related to your blood donation.
+                </p>
+
+                <div class="mb-3">
+                    <input type="number" class="form-control" id="id_phone_number" name="phone_number" required oninput="validateStep(3)">
+                </div>
+
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-danger btn-lg w-25" onclick="previousStep(2)">Back</button>
+                  <button type="button" class="btn btn-success btn-lg text-white w-75" onclick="nextStep(4)" id="continue-3" disabled>Continue</button>
+                </div>
+            </div>
+
+            <div id="step-4" class="form-step" style="display: none;">
+                <h1>What is your sex?</h1>
+                <p>
+                    Please enter the sex assigned at birth.
+                </p>
+                <p>
+                    This data helps us further personalize your blood donation experience and ensure that we can provide the best possible care for all donors.
+                </p>
+
+                <div class="mb-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="sex" id="radio1" value="male" style="width: 20px; height: 20px;" onchange="validateStep(4)">
+                    <label class="form-check-label" for="radio1">Male</label>
+                  </div>
+
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="sex" id="radio2" value="female" style="width: 20px; height: 20px;" onchange="validateStep(4)">
+                    <label class="form-check-label" for="radio2">Female</label>
+                  </div>
+
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="sex" id="radio3" value="prefer_not_to_say" style="width: 20px; height: 20px;" onchange="validateStep(4)">
+                    <label class="form-check-label" for="radio3">Prefer not to say</label>
+                  </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-danger btn-lg w-25" onclick="previousStep(3)">Back</button>
+                  <button type="button" class="btn btn-success btn-lg text-white w-75" onclick="nextStep(5)" id="continue-4" disabled>Continue</button>
+                </div>
+            </div>
+
+            <div id="step-5" class="form-step" style="display: none;">
+                <h1>What is your ethnicity?</h1>
+                <p>
+                    We need people from all ethnic backgrounds to donate blood. This helps us ensure that we have a diverse supply of blood available for patients in need.
+                </p>
+
+                <div class="mb-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="ethnicity" id="radio11" value="asian" style="width: 20px; height: 20px;" onchange="validateStep(5)">
+                    <label class="form-check-label" for="radio1">Asian</label>
+                  </div>
+
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="ethnicity" id="radio12" value="white" style="width: 20px; height: 20px;" onchange="validateStep(5)">
+                    <label class="form-check-label" for="radio2">White</label>
+                  </div>
+
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="ethnicity" id="radio13" value="black" style="width: 20px; height: 20px;" onchange="validateStep(5)">
+                    <label class="form-check-label" for="radio3">Black / African / Caribbean</label>
+                  </div>
+
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="ethnicity" id="radio14" value="mixed" style="width: 20px; height: 20px;" onchange="validateStep(5)">
+                    <label class="form-check-label" for="radio4">Mixed</label>
+                  </div>
+
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="ethnicity" id="radio15" value="prefer_not_to_say" style="width: 20px; height: 20px;" onchange="validateStep(5)">
+                    <label class="form-check-label" for="radio5">Prefer not to say</label>
+                  </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-danger btn-lg w-25" onclick="previousStep(4)">Back</button>
+                  <button type="button" class="btn btn-success btn-lg text-white w-75" onclick="nextStep(6)" id="continue-5" disabled>Continue</button>
+                </div>
+            </div>
+
+            <div id="step-6" class="form-step" style="display: none;">
+                <h1>What is your address?</h1>
+                <p>
+                    Please enter your region and city (subregion) of residence.
+                    We will select a donation center that is closest to your location.
+                </p>
+
+                <div class="mb-3">
+                    <label for="id_region" class="form-label">Region</label>
+                    {{ form.region }}
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_subregion" class="form-label">Subregion</label>
+                    {{ form.subregion }}
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_postcode" class="form-label">Postcode</label>
+                    <input type="number" class="form-control" id="id_postcode" name="postcode" required oninput="validateStep(6)">
+                </div>
+
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-danger btn-lg w-25" onclick="previousStep(5)">Back</button>
+                  <button type="button" class="btn btn-success btn-lg text-white w-75" onclick="nextStep(7)" id="continue-6" disabled>Continue</button>
+                </div>
+            </div>
+
+            <div id="step-7" class="form-step" style="display: none;">
+                <h1>What is your blood type?</h1>
+                <p>
+                    Please select your blood type from the list below. If you are unsure of your blood type, you can check your medical records or ask a healthcare professional.
+                </p>
+
+                <div class="mb-3">
+                    <label for="id_blood_type" class="form-label">Blood Type</label>
+                     {{ form.blood_type }}
+                </div>
+
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-danger btn-lg w-25" onclick="previousStep(6)">Back</button>
+                  <button type="submit" class="btn btn-success btn-lg text-white w-75">Submit</button>
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
 </div>
 
 <script>
+  // Function to validate each step and enable Continue button
+  function validateStep(step) {
+    let valid = true;
+    switch(step) {
+      case 1:
+        valid = document.getElementById('birthdate').value !== '';
+        break;
+      case 2:
+        valid = document.getElementById('id_first_name').value !== '';
+        break;
+      case 3:
+        valid = document.getElementById('id_phone_number').value !== '';
+        break;
+      case 4:
+        valid = document.querySelector('input[name="sex"]:checked') !== null;
+        break;
+      case 5:
+        valid = document.querySelector('input[name="ethnicity"]:checked') !== null;
+        break;
+      case 6:
+        valid = document.getElementById('id_postcode').value !== '';
+        break;
+    }
+    document.getElementById('continue-' + step).disabled = !valid;
+  }
+
   // Function to show the next step and hide the current one
   function nextStep(step) {
     document.getElementById('step-' + (step - 1)).style.display = 'none';

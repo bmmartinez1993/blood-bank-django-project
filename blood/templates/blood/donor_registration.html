@@ -24,7 +24,7 @@
                     <li>The appointment takes around an hour, including 10 to 15 minutes to donate, plus time to have a drink and a snack.</li>
                     <li>You can donate again if you want to, leaving at least 12 weeks between appoitments for men and 16 weeks for women.</li>
                 </ul>
-                <p>If you need to, <a href="{% url 'eligibility' %}"> find out more about blood donation.</a></p>
+                <p>If you need to, <a href="{% url 'eligibility' %}"> find out more about blood donation</a>.</p>
             </div>
 
             <div class="card shadow-sm">
@@ -34,13 +34,16 @@
                 <div class="card-body">
                     <h3 class="card-title">Scheduling an appointment</h3>
                     <p class="card-text">Appointments are in high demand, but don’t worry! We will make sure to schedule an appointment for you within the next week. We’ll offer a time that works best for your schedule, ensuring flexibility throughout the following week. Your convenience is our priority, and we are committed to finding a suitable time that fits seamlessly into your plans.</p>
-                    <a href="{% url 'donor_registration_form' %}" class="btn btn-danger w-100">Register to appointment</a>
+
+                      <div class="d-flex gap-2">
+                        <a href="{% url 'eligibility' %}" class="btn btn-danger btn-lg w-100">Check eligibility</a>
+                        <a href="{% url 'donor_registration_form' %}" class="btn btn-danger btn-lg w-100">Register to appointment</a>
+                    </div>
+
                 </div>
             </div>
 
         </div>
-
-
     </div>
 </div>
 
