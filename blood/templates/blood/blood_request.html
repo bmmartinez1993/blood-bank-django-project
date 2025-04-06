@@ -3,42 +3,107 @@
 {% block title %}Blood Request{% endblock %}
 
 {% block content %}
-
-
 <div class="container d-flex justify-content-center">
   <div style="width: 100%;">
-    <div class="py-5">
-          <h1 class="display-3">Blood Request Form</h1>
-    </div>
 
+    <div class="py-5">
+      <h1 class="display-3">Blood Request Form</h1>
+    </div>
 
     <form class="custom-form" method="POST">
       {% csrf_token %}
 
-      <div class="mb-3">
-        <label for="id_blood_type" class="form-label">Blood Type</label>
-        {{ form.blood_type }}
+      <!-- Step 1: Blood Type -->
+      <div id="step-1" class="form-step">
+        <h1>What blood type do you need?</h1>
+        <p>Please select the blood type required for the patient.</p>
+
+        <div class="mb-3">
+          {{ form.blood_type }}
+        </div>
+
+        <button type="button" class="btn btn-success btn-lg text-white w-100" onclick="nextStep(2)" id="continue-1" disabled>Continue</button>
       </div>
 
-      <div class="mb-3">
-        <label for="id_quantity" class="form-label">Quantity</label>
-        {{ form.quantity }}
+      <!-- Step 2: Quantity -->
+      <div id="step-2" class="form-step" style="display: none;">
+        <h1>How much blood is needed?</h1>
+        <p>Enter the required number of units or volume.</p>
+
+        <div class="mb-3">
+          {{ form.quantity }}
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-danger btn-lg w-25" onclick="previousStep(1)">Back</button>
+          <button type="button" class="btn btn-success btn-lg text-white w-75" onclick="nextStep(3)" id="continue-2" disabled>Continue</button>
+        </div>
       </div>
 
-      <div class="mb-3">
-        <label for="id_region" class="form-label">Region</label>
-        {{ form.region }}
+      <!-- Step 3: Region -->
+      <div id="step-3" class="form-step" style="display: none;">
+        <h1>Where should the blood be delivered?</h1>
+        <p>Please enter your region and subregion so we can match you with the nearest blood center.</p>
+
+        <div class="mb-3">
+          <label for="id_region" class="form-label">Region</label>
+          {{ form.region }}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_subregion" class="form-label">Subregion</label>
+          {{ form.subregion }}
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-danger btn-lg w-25" onclick="previousStep(2)">Back</button>
+          <button type="submit" class="btn btn-success btn-lg text-white w-75">Submit Request</button>
+        </div>
       </div>
-
-      <div class="mb-3">
-        <label for="id_subregion" class="form-label">Subregion</label>
-        {{ form.subregion }}
-      </div>
-
-      <button type="submit" class="btn btn-lg btn-success text-white w-100 py-2">Submit Request</button>
-
     </form>
+
   </div>
 </div>
+
+<script>
+  // Field validation for each step
+  function validateStep(step) {
+    let valid = true;
+    switch(step) {
+      case 1:
+        valid = document.querySelector('select[name="blood_type"]').value !== '';
+        break;
+      case 2:
+        valid = document.getElementById('id_quantity').value !== '';
+        break;
+    }
+    document.getElementById('continue-' + step).disabled = !valid;
+  }
+
+  // Step switching
+  function nextStep(step) {
+    document.getElementById('step-' + (step - 1)).style.display = 'none';
+    document.getElementById('step-' + step).style.display = 'block';
+  }
+
+  function previousStep(step) {
+    document.getElementById('step-' + (step + 1)).style.display = 'none';
+    document.getElementById('step-' + step).style.display = 'block';
+  }
+
+  // Real-time validation trigger
+  document.addEventListener('DOMContentLoaded', function() {
+    const bloodTypeSelect = document.querySelector('select[name="blood_type"]');
+    const quantityInput = document.getElementById('id_quantity');
+
+    if (bloodTypeSelect) {
+      bloodTypeSelect.addEventListener('change', () => validateStep(1));
+    }
+
+    if (quantityInput) {
+      quantityInput.addEventListener('input', () => validateStep(2));
+    }
+  });
+</script>
 
 {% endblock %}
