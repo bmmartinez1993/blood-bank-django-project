@@ -3,7 +3,6 @@ from collections import defaultdict
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.shortcuts import render
-from django.contrib import messages
 
 from location.models import Region, SubRegion
 from .forms import BloodRequestForm, DonorRegistrationForm
