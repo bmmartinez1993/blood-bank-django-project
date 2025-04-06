@@ -75,7 +75,9 @@ def blood_request(request):
             context = {
                 'status': 'submitted',
                 'message': "Your blood request was submitted successfully. We'll review it soon!",
-                'alert_type': 'success',
+                'alert_type': 'success',  # could be: success, info, warning, danger
+                'action_url': 'profile',
+                'action': 'Check my pending requests',
             }
             return render(request, 'shared/status.html', context)
     else:
@@ -92,7 +94,9 @@ def donor_registration(request):
         context = {
             'status': 'pending',
             'message': "You have already submitted a donor registration request. Please wait for approval.",
-            'alert_type': 'warning',  # could be: success, info, warning, danger
+            'alert_type': 'warning',
+            'action_url': 'profile',
+            'action': 'Check my pending requests',
         }
         return render(request, 'shared/status.html', context)
 
@@ -107,6 +111,8 @@ def donor_registration(request):
                 'status': 'submitted',
                 'message': "Your donor registration was submitted successfully. We'll review it soon!",
                 'alert_type': 'success',
+                'action_url': 'profile',
+                'action': 'Check my pending requests',
             }
             return render(request, 'shared/status.html', context)
     else:
