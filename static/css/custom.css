@@ -83,9 +83,9 @@ body {
   width: 100%;
   height: calc(100vh - 56px);
   background: linear-gradient(to top,
-    rgba(150, 20, 30, 0.8) 0%, /* Deep red */
+    rgba(50, 20, 30, 0.7) 0%, /* Deep red */
     rgba(50, 50, 50, 0.6) 50%, /* Dark gray */
-    rgba(20, 20, 20, 0.4) 100% /* Soft fade */
+    rgba(180, 20, 20, 0.6) 100% /* Soft fade */
   ),
   url('/static/img/home.jpg') center/cover no-repeat;
   background-size: cover;
@@ -167,11 +167,11 @@ body {
 /* Custom style for tab in profile page */
 
 .nav-tabs .nav-link {
-    color: #ff5733;
+    color: #d81e05;
 }
 
 .nav-tabs .nav-link.active {
-    color: #ff5733;
+    color: #d81e05;
 }
 
 

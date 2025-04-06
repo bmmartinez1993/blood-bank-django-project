@@ -12,23 +12,23 @@
                 <li class="nav-item">
                     <a class="nav-link" href="{% url 'blood_search' %}">Search</a>
                 </li>
-                <li class="nav-item separator">|</li>
+                <li class="nav-item separator">•</li>
 
                 <li class="nav-item">
                     <a class="nav-link" href="{% url 'donor_registration' %}">Become a Donor</a>
                 </li>
-                <li class="nav-item separator">|</li>
+                <li class="nav-item separator">•</li>
 
                 <li class="nav-item">
                     <a class="nav-link" href="{% url 'blood_request' %}">Blood Request</a>
                 </li>
-                <li class="nav-item separator">|</li>
+                <li class="nav-item separator">•</li>
 
                 {% if user.is_authenticated %}
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'profile' %}">My Requests</a>
                     </li>
-                    <li class="nav-item separator">|</li>
+                    <li class="nav-item separator">•</li>
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'logout' %}">Logout</a>
                     </li>
