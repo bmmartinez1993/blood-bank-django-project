@@ -84,6 +84,10 @@ def blood_request(request):
     return render(request, 'blood/blood_request.html', {'form': form})
 
 
+def eligibility_check(request):
+    return render(request, 'blood/eligibility_form.html')
+
+
 def donor_registration(request):
     return render(request, 'blood/donor_registration.html')
 

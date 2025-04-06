@@ -1,0 +1,65 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}Donor Registration{% endblock %}
+
+{% block content %}
+<div class="py-4 text-center">
+    <h1 class="big-heading">Blood Donation Form</h1>
+</div>
+
+<div class="container d-flex justify-content-center">
+    <div style="width: 100%;">
+
+        <form class="custom-form" method="POST">
+          {% csrf_token %}
+
+            <div id="step-1" class="form-step">
+                <h1>Have you got, or have you had, any heart conditions?</h1>
+
+                <div class="mb-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="check1" id="radio1" value="yes" style="width: 20px; height: 20px;" onchange="validateStep(4)">
+                    <label class="form-check-label" for="radio1">Yes</label>
+                  </div>
+
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="check1" id="radio2" value="no" style="width: 20px; height: 20px;" onchange="validateStep(4)">
+                    <label class="form-check-label" for="radio2">No</label>
+                  </div>
+                </div>
+
+                <button type="button" class="btn btn-success btn-lg text-white w-100" onclick="nextStep(2)" id="continue-1" disabled>Continue</button>
+            </div>
+
+
+        </form>
+
+    </div>
+</div>
+
+<script>
+  // Function to validate each step and enable Continue button
+  function validateStep(step) {
+    let valid = true;
+    switch(step) {
+      case 1:
+        valid = document.getElementById('check1').value !== '';
+        break;
+    }
+    document.getElementById('continue-' + step).disabled = !valid;
+  }
+
+  // Function to show the next step and hide the current one
+  function nextStep(step) {
+    document.getElementById('step-' + (step - 1)).style.display = 'none';
+    document.getElementById('step-' + step).style.display = 'block';
+  }
+
+  // Function to go back to the previous step
+  function previousStep(step) {
+    document.getElementById('step-' + (step + 1)).style.display = 'none';
+    document.getElementById('step-' + step).style.display = 'block';
+  }
+</script>
+
+{% endblock %}

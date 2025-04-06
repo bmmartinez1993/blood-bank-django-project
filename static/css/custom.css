@@ -178,6 +178,11 @@ body {
     color: #d81e05;
 }
 
+/* Custom style for footer */
+footer {
+    border-top: 3px solid #d81e05;
+    background-color: #f0f2f5;
+}
 
 /* Responsive Design */
 .h-250 { height: 250px; }
