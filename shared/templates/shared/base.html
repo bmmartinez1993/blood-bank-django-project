@@ -18,14 +18,13 @@
 
 <body class="d-flex flex-column min-vh-100">
     <main class="flex-grow-1"> <!-- Pushes footer down -->
-
-    {% include 'shared/navbar.html' %}
-    {% block content %}{% endblock %}
+        {% include 'shared/navbar.html' %}
+        {% block content %}{% endblock %}
     </main>
 
-    <footer class="my-5 pt-0 text-muted text-center text-small">
-        <p class="mb-1">&copy; blood-bank.kg</p>
-    </footer>
+    {% block show_footer %}
+        {% include 'shared/footer.html' %}
+    {% endblock %}
 
     <!-- Bootstrap core JavaScript -->
     <script src="{% static 'js/jquery-3.2.1.slim.min.js' %}"
