@@ -106,7 +106,7 @@ class DonationDetails(models.Model):
         if self.donor_registration and self.donor_registration.status == 'Rejected' and not self.description:
             raise ValidationError("Description is required when status is 'Rejected'.")
 
-        if self.clinic and self.appointment_date:
+        if self.appointment_clinic and self.appointment_date:
             if self.donor_registration and self.donor_registration.status == 'Pending':
                 raise ValidationError("Status cannot be 'Pending' when clinic and time are provided.")
 
