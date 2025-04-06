@@ -8,29 +8,42 @@
 </div>
 
 <div class="container d-flex justify-content-center">
-  <div style="width: 100%;">
+    <div style="width: 100%;">
 
-    <form class="custom-form" method="POST">
-      {% csrf_token %}
+        <div class="my-0">
+            <h1>Where to donate?</h1>
+            <p>You can give blood at donation venues across Kyrgystan, from permanent donor centres to pop-up community venues.</p>
+        </div>
 
-      <div class="mb-3">
-        <label for="id_blood_type" class="form-label">Blood Type</label>
-        {{ form.blood_type }}
-      </div>
+        <hr>
+        <div class="my-4">
+            <div class="mb-3">
+                <h1>The blood donation process</h1>
+                <ul>
+                    <li>A blood donation is taken from your arm and collected in a donation bad.</li>
+                    <li>The appointment takes around an hour, including 10 to 15 minutes to donate, plus time to have a drink and a snack.</li>
+                    <li>You can donate again if you want to, leaving at least 12 weeks between appoitments for men and 16 weeks for women.</li>
+                </ul>
+                <p>If you need to, <a href="{% url 'eligibility' %}"> find out more about blood donation.</a></p>
+            </div>
 
-      <div class="mb-3">
-        <label for="id_region" class="form-label">Region</label>
-        {{ form.region }}
-      </div>
+            <div class="card shadow-sm">
+                <div class="card-header">
+                     Important information
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Scheduling an appointment</h3>
+                    <p class="card-text">Appointments are in high demand, but don’t worry! We will make sure to schedule an appointment for you within the next week. We’ll offer a time that works best for your schedule, ensuring flexibility throughout the following week. Your convenience is our priority, and we are committed to finding a suitable time that fits seamlessly into your plans.</p>
+                    <a href="{% url 'donor_registration_form' %}" class="btn btn-danger w-100">Register to appointment</a>
+                </div>
+            </div>
 
-      <div class="mb-3">
-        <label for="id_subregion" class="form-label">Subregion</label>
-        {{ form.subregion }}
-      </div>
+        </div>
 
-      <button type="submit" class="btn btn-lg btn-success text-white w-100 py-2">Register as Donor</button>
-    </form>
-  </div>
+
+    </div>
 </div>
+
+
 
 {% endblock %}

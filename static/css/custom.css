@@ -27,9 +27,8 @@ body {
     font-family: 'ProductSans', sans-serif;
 }
 
-.custom-container {
-    max-width: 70%;
-    margin: 0 auto;
+.custom-body {
+    font-size: 120% !important;
 }
 
 .big-heading {
@@ -75,7 +74,6 @@ body {
 .navbar-toggler-icon {
     filter: invert(1);
 }
-
 
 /* Custom style for index page */
 

@@ -17,8 +17,9 @@
 </head>
 
 <body class="d-flex flex-column min-vh-100">
-    <main class="flex-grow-1"> <!-- Pushes footer down -->
-        {% include 'shared/navbar.html' %}
+    {% include 'shared/navbar.html' %}
+
+    <main class="flex-grow-1 custom-body">
         {% block content %}{% endblock %}
     </main>
 

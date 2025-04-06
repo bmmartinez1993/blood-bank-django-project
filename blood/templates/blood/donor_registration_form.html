@@ -1,0 +1,61 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}Donor Registration{% endblock %}
+
+{% block content %}
+<div class="py-4 text-center">
+    <h1 class="big-heading">Blood Donation Form</h1>
+</div>
+
+<div class="container">
+
+    <form class="custom-form" method="POST">
+      {% csrf_token %}
+
+      <!-- Step 1: Blood Type -->
+      <div id="step-1" class="form-step">
+        <div class="mb-3">
+          <label for="id_blood_type" class="form-label">Blood Type</label>
+          {{ form.blood_type }}
+        </div>
+        <button type="button" class="btn btn-success text-white" onclick="nextStep(2)">Next</button>
+      </div>
+
+      <!-- Step 2: Region -->
+      <div id="step-2" class="form-step" style="display: none;">
+        <div class="mb-3">
+          <label for="id_region" class="form-label">Region</label>
+          {{ form.region }}
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="previousStep(1)">Previous</button>
+        <button type="button" class="btn btn-success text-white" onclick="nextStep(3)">Next</button>
+      </div>
+
+      <!-- Step 3: Subregion -->
+      <div id="step-3" class="form-step" style="display: none;">
+        <div class="mb-3">
+          <label for="id_subregion" class="form-label">Subregion</label>
+          {{ form.subregion }}
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="previousStep(2)">Previous</button>
+        <button type="submit" class="btn btn-success text-white">Submit</button>
+      </div>
+
+    </form>
+</div>
+
+<script>
+  // Function to show the next step and hide the current one
+  function nextStep(step) {
+    document.getElementById('step-' + (step - 1)).style.display = 'none';
+    document.getElementById('step-' + step).style.display = 'block';
+  }
+
+  // Function to go back to the previous step
+  function previousStep(step) {
+    document.getElementById('step-' + (step + 1)).style.display = 'none';
+    document.getElementById('step-' + step).style.display = 'block';
+  }
+</script>
+
+{% endblock %}

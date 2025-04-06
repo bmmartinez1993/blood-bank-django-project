@@ -84,8 +84,12 @@ def blood_request(request):
     return render(request, 'blood/blood_request.html', {'form': form})
 
 
-@login_required(login_url='/login/')
 def donor_registration(request):
+    return render(request, 'blood/donor_registration.html')
+
+
+@login_required(login_url='/login/')
+def donor_registration_form(request):
     # Check if user already has a pending donor registration
     existing_request = DonorRegistration.objects.filter(user=request.user, status='Pending').first()
 
@@ -117,4 +121,4 @@ def donor_registration(request):
     else:
         form = DonorRegistrationForm()
 
-    return render(request, 'blood/donor_registration.html', {'form': form})
+    return render(request, 'blood/donor_registration_form.html', {'form': form})
