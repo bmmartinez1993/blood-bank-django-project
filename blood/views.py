@@ -77,7 +77,7 @@ def blood_request(request):
                 'message': "Your blood request was submitted successfully. We'll review it soon!",
                 'alert_type': 'success',
             }
-            return render(request, 'blood/status.html', context)
+            return render(request, 'shared/status.html', context)
     else:
         form = BloodRequestForm()
     return render(request, 'blood/blood_request.html', {'form': form})
@@ -94,7 +94,7 @@ def donor_registration(request):
             'message': "You have already submitted a donor registration request. Please wait for approval.",
             'alert_type': 'warning',  # could be: success, info, warning, danger
         }
-        return render(request, 'blood/status.html', context)
+        return render(request, 'shared/status.html', context)
 
     if request.method == 'POST':
         form = DonorRegistrationForm(request.POST)
@@ -108,7 +108,7 @@ def donor_registration(request):
                 'message': "Your donor registration was submitted successfully. We'll review it soon!",
                 'alert_type': 'success',
             }
-            return render(request, 'blood/status.html', context)
+            return render(request, 'shared/status.html', context)
     else:
         form = DonorRegistrationForm()
 
