@@ -19,12 +19,12 @@
 
                 <div class="mb-3">
                   <div class="form-check">
-                    <input class="form-check-input" type="radio" name="check1" id="radio1" value="yes" style="width: 20px; height: 20px;" onchange="validateStep1()">
+                    <input class="form-check-input" type="radio" name="check1" id="radio1" value="yes" style="width: 20px; height: 20px;" onchange="validateStep(1)">
                     <label class="form-check-label" for="radio1">Yes</label>
                   </div>
 
                   <div class="form-check">
-                    <input class="form-check-input" type="radio" name="check1" id="radio2" value="no" style="width: 20px; height: 20px;" onchange="validateStep1()">
+                    <input class="form-check-input" type="radio" name="check1" id="radio2" value="no" style="width: 20px; height: 20px;" onchange="validateStep(1)">
                     <label class="form-check-label" for="radio2">No</label>
                   </div>
                 </div>
@@ -51,12 +51,12 @@
 
                 <div class="mb-3">
                   <div class="form-check">
-                    <input class="form-check-input" type="radio" name="check2" id="radio11" value="yes" style="width: 20px; height: 20px;" onchange="validateStep2()">
+                    <input class="form-check-input" type="radio" name="check2" id="radio11" value="yes" style="width: 20px; height: 20px;" onchange="validateStep(2)">
                     <label class="form-check-label" for="radio11">Yes</label>
                   </div>
 
                   <div class="form-check">
-                    <input class="form-check-input" type="radio" name="check2" id="radio12" value="no" style="width: 20px; height: 20px;" onchange="validateStep2()">
+                    <input class="form-check-input" type="radio" name="check2" id="radio12" value="no" style="width: 20px; height: 20px;" onchange="validateStep(2)">
                     <label class="form-check-label" for="radio12">No</label>
                   </div>
                 </div>
@@ -83,12 +83,12 @@
 
                 <div class="mb-3">
                   <div class="form-check">
-                    <input class="form-check-input" type="radio" name="check3" id="radio21" value="yes" style="width: 20px; height: 20px;" onchange="validateStep3()">
+                    <input class="form-check-input" type="radio" name="check3" id="radio21" value="yes" style="width: 20px; height: 20px;" onchange="validateStep(3)">
                     <label class="form-check-label" for="radio21">Yes</label>
                   </div>
 
                   <div class="form-check">
-                    <input class="form-check-input" type="radio" name="check3" id="radio22" value="no" style="width: 20px; height: 20px;" onchange="validateStep3()">
+                    <input class="form-check-input" type="radio" name="check3" id="radio22" value="no" style="width: 20px; height: 20px;" onchange="validateStep(3)">
                     <label class="form-check-label" for="radio22">No</label>
                   </div>
                 </div>
@@ -115,12 +115,12 @@
 
                 <div class="mb-3">
                   <div class="form-check">
-                    <input class="form-check-input" type="radio" name="check4" id="radio31" value="yes" style="width: 20px; height: 20px;" onchange="validateStep4()">
+                    <input class="form-check-input" type="radio" name="check4" id="radio31" value="yes" style="width: 20px; height: 20px;" onchange="validateStep(4)">
                     <label class="form-check-label" for="radio31">Yes</label>
                   </div>
 
                   <div class="form-check">
-                    <input class="form-check-input" type="radio" name="check4" id="radio32" value="no" style="width: 20px; height: 20px;" onchange="validateStep4()">
+                    <input class="form-check-input" type="radio" name="check4" id="radio32" value="no" style="width: 20px; height: 20px;" onchange="validateStep(4)">
                     <label class="form-check-label" for="radio32">No</label>
                   </div>
                 </div>
@@ -139,16 +139,80 @@
                     </div>
                 </div>
 
-                <button type="button" class="btn btn-success btn-lg text-white w-100" onclick="nextStep(5)" id="continue-4" disabled>Check eligibility</button>
+                <button type="button" class="btn btn-success btn-lg text-white w-100" onclick="nextStep(5)" id="continue-4" disabled>Continue</button>
             </div>
-
 
             <div id="step-5" class="form-step" style="display: none;">
-                <h1 class="display-2">Congratulations! 🎉</h1>
-                <h1>You can safely donate your blood.</h1>
-                <a href="{% url 'donor_registration_form' %}" class="btn btn-danger btn-lg w-100 my-2">Register to appointment</a>
+                <h1>Have you been in contact with anyone with an infectious disease in the last 4 weeks?</h1>
+
+                <div class="mb-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="check5" id="radio41" value="yes" style="width: 20px; height: 20px;" onchange="validateStep(5)">
+                    <label class="form-check-label" for="radio41">Yes</label>
+                  </div>
+
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="check5" id="radio42" value="no" style="width: 20px; height: 20px;" onchange="validateStep(5)">
+                    <label class="form-check-label" for="radio42">No</label>
+                  </div>
+                </div>
+
+                <!-- Hidden message that will be shown if "No" is selected -->
+                <div id="check5-message" class="mb-3" style="display: none;">
+                    <div class="card shadow-sm">
+                        <div class="card-header">
+                            Important information
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">
+                                We need more information to check if you can donate. Please consult with our medical staff for further guidance.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-success btn-lg text-white w-100" onclick="nextStep(6)" id="continue-5" disabled>Continue</button>
             </div>
 
+            <div id="step-6" class="form-step" style="display: none;">
+                <h1>Do you have cough, sore throat or any symptoms of a cold in the last 7 days?</h1>
+
+                <div class="mb-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="check6" id="radio51" value="yes" style="width: 20px; height: 20px;" onchange="validateStep(6)">
+                    <label class="form-check-label" for="radio51">Yes</label>
+                  </div>
+
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="check6" id="radio52" value="no" style="width: 20px; height: 20px;" onchange="validateStep(6)">
+                    <label class="form-check-label" for="radio52">No</label>
+                  </div>
+                </div>
+
+                <!-- Hidden message that will be shown if "No" is selected -->
+                <div id="check6-message" class="mb-3" style="display: none;">
+                    <div class="card shadow-sm">
+                        <div class="card-header">
+                            Important information
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">
+                                Sorry, you must completely recover from any infection / illness to be able to donate blood.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-success btn-lg text-white w-100" onclick="nextStep(7)" id="continue-6" disabled>Check eligibility</button>
+            </div>
+
+            <div id="step-7" class="form-step" style="display: none;">
+                <h1 class="display-4">Check completed!</h1>
+                <p>If you answered "No" to every question, it's likely you can donate. </p>
+                <p>If you answered "Yes" to any questions, please follow the guidelines provided.</p>
+                <p>These questions cover most cases why people can't donate, but other eligibility criteria may apply.</p>
+                <a href="{% url 'donor_registration_form' %}" class="btn btn-danger btn-lg w-100">Register to appointment</a>
+            </div>
 
         </form>
 
@@ -156,90 +220,27 @@
 </div>
 
 <script>
-  // Function to validate each step and enable/disable Continue button
-  function validateStep1() {
-    const check1 = document.querySelector('input[name="check1"]:checked');
-    const continueButton = document.getElementById('continue-1');
+  function validateStep(step) {
+    const check = document.querySelector(`input[name="check${step}"]:checked`);
+    const continueButton = document.getElementById(`continue-${step}`);
+    const messageBox = document.getElementById(`check${step}-message`);
 
-    // Show or hide the heart condition message based on "No" selection
-    if (check1) {
-      if (check1.value === 'yes') {
-        document.getElementById('check1-message').style.display = 'block';
-        continueButton.disabled = true;  // Disable Continue button when "No" is selected
-      } else {
-        document.getElementById('check1-message').style.display = 'none';
-        continueButton.disabled = false;  // Enable Continue button when "Yes" is selected
-      }
+    if (check) {
+      messageBox.style.display = (check.value === 'yes') ? 'block' : 'none';
+      continueButton.disabled = false;
     } else {
-      continueButton.disabled = true;  // Keep Continue button disabled if nothing is selected
+      continueButton.disabled = true;
     }
-
   }
 
-    function validateStep2() {
-        const check2 = document.querySelector('input[name="check2"]:checked');
-        const continueButton = document.getElementById('continue-2');
-
-        // Show or hide the pregnancy message based on "No" selection
-        if (check2) {
-            if (check2.value === 'yes') {
-                document.getElementById('check2-message').style.display = 'block';
-                continueButton.disabled = true;  // Disable Continue button when "No" is selected
-            } else {
-                document.getElementById('check2-message').style.display = 'none';
-                continueButton.disabled = false;  // Enable Continue button when "Yes" is selected
-            }
-            } else {
-            continueButton.disabled = true;  // Keep Continue button disabled if nothing is selected
-        }
-    }
-
-  function validateStep3() {
-    const check3 = document.querySelector('input[name="check3"]:checked');
-    const continueButton = document.getElementById('continue-3');
-
-    // Show or hide the donation message based on "No" selection
-    if (check3) {
-        if (check3.value === 'yes') {
-            document.getElementById('check3-message').style.display = 'block';
-            continueButton.disabled = true;  // Disable Continue button when "No" is selected
-        } else {
-            document.getElementById('check3-message').style.display = 'none';
-            continueButton.disabled = false;  // Enable Continue button when "Yes" is selected
-        }
-    } else {
-        continueButton.disabled = true;  // Keep Continue button disabled if nothing is selected
-    }
-   }
-
-   function validateStep4() {
-        const check4 = document.querySelector('input[name="check4"]:checked');
-        const continueButton = document.getElementById('continue-4');
-
-        // Show or hide the tattoo/piercing message based on "No" selection
-        if (check4) {
-            if (check4.value === 'yes') {
-                document.getElementById('check4-message').style.display = 'block';
-                continueButton.disabled = true;  // Disable Continue button when "No" is selected
-            } else {
-                document.getElementById('check4-message').style.display = 'none';
-                continueButton.disabled = false;  // Enable Continue button when "Yes" is selected
-            }
-        } else {
-            continueButton.disabled = true;  // Keep Continue button disabled if nothing is selected
-        }
-    }
-
-  // Function to show the next step and hide the current one
   function nextStep(step) {
-    document.getElementById('step-' + (step - 1)).style.display = 'none';
-    document.getElementById('step-' + step).style.display = 'block';
+    document.getElementById(`step-${step - 1}`).style.display = 'none';
+    document.getElementById(`step-${step}`).style.display = 'block';
   }
 
-  // Function to go back to the previous step
   function previousStep(step) {
-    document.getElementById('step-' + (step + 1)).style.display = 'none';
-    document.getElementById('step-' + step).style.display = 'block';
+    document.getElementById(`step-${step + 1}`).style.display = 'none';
+    document.getElementById(`step-${step}`).style.display = 'block';
   }
 </script>
 
