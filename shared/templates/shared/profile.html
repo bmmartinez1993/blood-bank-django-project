@@ -3,16 +3,16 @@
 {% block title %}Donor Registration{% endblock %}
 
 {% block content %}
-<div class="py-4 text-center">
-    {% if user.firstname and user.lastname %}
-        <h1 class="big-heading">Welcome, {{ user.firstname }} {{ user.lastname }}!</h1>
-    {% else %}
-        <h1 class="big-heading">Welcome!</h1>
-    {% endif %}
-</div>
 
 <div class="container d-flex justify-content-center">
     <div style="width: 100%;">
+        <div class="pt-5 pb-3">
+            {% if user.firstname and user.lastname %}
+                <h1 class="display-3">Welcome, {{ user.firstname }} {{ user.lastname }}!</h1>
+            {% else %}
+                <h1 class="display-3">Welcome!</h1>
+            {% endif %}
+        </div>
 
         <!-- Nav tabs -->
         <ul class="nav nav-tabs" id="myTab" role="tablist">

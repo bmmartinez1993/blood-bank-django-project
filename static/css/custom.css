@@ -35,16 +35,6 @@ body {
     font-size: 120% !important;
 }
 
-.big-heading {
-    font-size: 3rem;
-    text-align: center;
-    margin-bottom: 10px;
-}
-
-.big-heading-1 {
-    font-size: 80px;
-}
-
 /* Navbar */
 .navbar {
     background-color: #d81e05 !important;
@@ -98,39 +88,20 @@ body {
 }
 
 #hero h1 {
-    font-size: 140px;
+    font-size: 150px;
     margin: 0;
     padding: 0;
 }
 
 #hero p {
-    font-size: 30px;
-    margin: 0px 0 20px 0;
+    font-size: 40px;
+    margin: 0px 0 25px 0;
     padding: 0;
+    color: #edebeb;
 }
 
 #hero .container {
   position: relative;
-}
-
-#hero .home-page-btn {
-  text-transform: uppercase;
-  font-weight: 500;
-  font-size: 14px;
-  display: inline-block;
-  padding: 12px 35px;
-  margin-top: 10px;
-  border-radius: 10px;
-  transition: 0.5s;
-  color: #fff;
-  background: #d81e05;
-  font-style: normal;
-  text-decoration: none;
-}
-
-#hero .home-page-btn:hover {
-  background: #198754;
-  text-decoration: none;
 }
 
 .index-container {

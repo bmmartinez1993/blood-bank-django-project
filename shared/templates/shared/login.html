@@ -1,12 +1,14 @@
 {% extends 'shared/base.html' %}
 
 {% block content %}
-<div class="py-4 text-center">
-    <h1 class="big-heading">Login</h1>
-</div>
 
 <div class="container d-flex justify-content-center">
   <div style="width: 100%;">
+
+    <div class="pt-5 pb-3 text-center">
+        <h1 class="display-3">Login</h1>
+    </div>
+
     {% if messages %}
         {% for message in messages %}
             <div class="alert alert-warning" role="alert">

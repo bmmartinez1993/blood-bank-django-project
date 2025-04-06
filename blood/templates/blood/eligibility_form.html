@@ -3,12 +3,13 @@
 {% block title %}Donor Registration{% endblock %}
 
 {% block content %}
-<div class="py-4 text-center">
-    <h1 class="big-heading">Check if You Can Donate</h1>
-</div>
 
 <div class="container d-flex justify-content-center">
     <div style="width: 100%;">
+
+        <div class="py-5">
+            <h1 class="display-3">Check if You Can Donate</h1>
+        </div>
 
         <form class="custom-form" method="POST">
           {% csrf_token %}
