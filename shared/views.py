@@ -21,7 +21,14 @@ def signup_view(request):
         if form.is_valid():
             messages.success(request, 'Account created successfully')
             form.save()
-            return redirect('login')
+            context = {
+                'message': "Your account has been created successfully.",
+                'alert_type': 'success',
+                'action_url': 'login',
+                'action': 'Login to account',
+            }
+            return render(request, 'shared/status.html', context)
+
     else:
         form = SignUpForm()
 
