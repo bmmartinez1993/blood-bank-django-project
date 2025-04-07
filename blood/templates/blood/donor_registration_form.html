@@ -16,7 +16,41 @@
         <form class="custom-form" method="POST">
           {% csrf_token %}
 
-            <div id="step-1" class="form-step">
+            <div id="step-0" class="form-step">
+                <h1>Did you pass <a href="{% url 'eligibility_check' %}" target="_blank">eligibility check</a>?</h1>
+
+                <div class="mb-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="check0" id="radio01" value="yes" style="width: 20px; height: 20px;" onchange="validateStepYesNo(0)">
+                    <label class="form-check-label" for="radio01">Yes</label>
+                  </div>
+
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="check0" id="radio02" value="no" style="width: 20px; height: 20px;" onchange="validateStepYesNo(0)">
+                    <label class="form-check-label" for="radio02">No</label>
+                  </div>
+                </div>
+
+                <!-- Hidden message that will be shown if "No" is selected -->
+                <div id="check0-message" class="mb-3" style="display: none;">
+                    <div class="card shadow-sm">
+                        <div class="card-header">
+                            Important information
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">
+                                Please note that if you have not passed the eligibility check, you may not be eligible to donate blood at this time.
+                                Please fill the <a href="{% url 'eligibility_check' %}" target="_blank">form</a> to verify if you are eligible to donate blood.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-success btn-lg text-white w-100" onclick="nextStep(1)" id="continue-0" disabled>Continue</button>
+            </div>
+
+
+            <div id="step-1" class="form-step" style="display: none;">
                 <h1>What is your date of birth?</h1>
                 <p>You must be between 17 and 65 years to donate for the first time, you can register to be a donor from 16 years.</p>
 
@@ -27,7 +61,7 @@
                 <div class="mb-3">
                     <div class="card shadow-sm">
                         <div class="card-header">
-                            If you are female and under 20 years of age
+                            Important information
                         </div>
                         <div class="card-body">
                             <p class="card-text">Please note that if you are female and under 20 years of age, you may only donate blood if your estimated blood volume is over 3500ml.
@@ -36,7 +70,10 @@
                     </div>
                 </div>
 
-                <button type="button" class="btn btn-success btn-lg text-white w-100" onclick="nextStep(2)" id="continue-1" disabled>Continue</button>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-danger btn-lg w-25" onclick="previousStep(0)">Back</button>
+                  <button type="button" class="btn btn-success btn-lg text-white w-75" onclick="nextStep(2)" id="continue-1" disabled>Continue</button>
+                </div>
             </div>
 
             <div id="step-2" class="form-step" style="display: none;">
@@ -195,6 +232,24 @@
 </div>
 
 <script>
+  function validateStepYesNo(step) {
+    const check = document.querySelector(`input[name="check${step}"]:checked`);
+    const continueButton = document.getElementById(`continue-${step}`);
+    const messageBox = document.getElementById(`check${step}-message`);
+
+    if (check) {
+      messageBox.style.display = (check.value === 'no') ? 'block' : 'none';
+      if (check.value === 'no') {
+        continueButton.disabled = true;
+      } else {
+        continueButton.disabled = false;
+      }
+            
+    } else {
+      continueButton.disabled = true;
+    }
+  }
+
   // Function to validate each step and enable Continue button
   function validateStep(step) {
     let valid = true;
