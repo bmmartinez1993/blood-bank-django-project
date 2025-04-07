@@ -55,20 +55,12 @@
                                             <td>{{ donor_registration.status }}</td>
                                             <td>{{ donor_registration.blood_type }}</td>
                                             <td>{{ donor_registration.region.name }}, {{ donor_registration.subregion.name }}</td>
-                                           <td>{{ donor_registration.created_at }}</td>
+                                            <td>{{ donor_registration.created_at }}</td>
                                             {% if donor_registration.status == "Approved" %}
                                                 <td>
-                                                    <div class="d-flex flex-column">
-                                                        <span><b>Clinic:</b> {{ donor_registration.donation_details.appointment_clinic.name }}</span>
-                                                        <span><b>Address:</b> {{ donor_registration.donation_details.appointment_clinic.address }}</span>
-                                                        <span><b>Time:</b> {{ donor_registration.donation_details.appointment_date }}, {{ donor_registration.donation_details.appointment_time }}</span>
-                                                        <span>
-                                                            <b>Location:</b>
-                                                            <a href="https://www.google.com/maps?q={{ donor_registration.donation_details.appointment_clinic.latitude }},{{ donor_registration.donation_details.appointment_clinic.longitude }}" target="_blank">
-                                                                View on Maps
-                                                            </a>
-                                                        </span>
-                                                    </div>
+                                                    <a href="{% url 'donation_appointment_details' donor_registration.id %}" class="btn btn-success btn-sm">
+                                                        View Appointment Details
+                                                    </a>
                                                 </td>
                                             {% else %}
                                                 <td>No appointment details available yet.</td>
@@ -114,17 +106,9 @@
                                             <td>{{ blood_request.created_at }}</td>
                                             {% if blood_request.status == "Approved" %}
                                                 <td>
-                                                    <div class="d-flex flex-column">
-                                                        <span><b>Clinic:</b> {{ blood_request.blood_request_details.pickup_clinic.name }}</span>
-                                                        <span><b>Address:</b> {{ blood_request.blood_request_details.pickup_clinic.address }}</span>
-                                                        <span><b>Time:</b> {{ blood_request.blood_request_details.pickup_date }}, {{ blood_request.blood_request_details.pickup_time }}</span>
-                                                        <span>
-                                                            <b>Location:</b>
-                                                            <a href="https://www.google.com/maps?q={{ blood_request.blood_request_details.pickup_clinic.latitude }},{{ blood_request.blood_request_details.pickup_clinic.longitude }}" target="_blank">
-                                                                View on Maps
-                                                            </a>
-                                                        </span>
-                                                    </div>
+                                                    <a href="{% url 'blood_pickup_details' blood_request.id %}" class="btn btn-danger btn-sm">
+                                                        View Pickup Details
+                                                    </a>
                                                 </td>
                                             {% else %}
                                                 <td>No pickup details available yet.</td>

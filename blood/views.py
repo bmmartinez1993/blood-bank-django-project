@@ -2,11 +2,11 @@ from collections import defaultdict
 
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 
 from location.models import Region, SubRegion
 from .forms import BloodRequestForm, DonorRegistrationForm
-from .models import ClinicBlood, DonorRegistration
+from .models import ClinicBlood, DonorRegistration, BloodRequest
 
 
 def blood_search(request):
@@ -126,3 +126,15 @@ def donor_registration_form(request):
         form = DonorRegistrationForm()
 
     return render(request, 'blood/donor_registration_form.html', {'form': form})
+
+
+@login_required(login_url='/login/')
+def donation_appointment_details_view(request, request_id):
+    donor_registration = get_object_or_404(DonorRegistration, id=request_id, status='Approved')
+    return render(request, 'blood/donation_appointment_details.html', {'donor_registration': donor_registration})
+
+
+@login_required(login_url='/login/')
+def blood_pickup_details_view(request, request_id):
+    blood_request = get_object_or_404(BloodRequest, id=request_id, status='Approved')
+    return render(request, 'blood/blood_pickup_details.html', {'blood_request': blood_request})

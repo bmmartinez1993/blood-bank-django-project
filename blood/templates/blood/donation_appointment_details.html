@@ -1,0 +1,45 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}Appointment Details{% endblock %}
+
+{% block content %}
+
+
+<div class="py-5 custom-header">
+    <div class="container d-flex">
+        <h1 class="display-3">Appointment Details</h1>
+    </div>
+</div>
+
+<div class="container d-flex justify-content-center">
+  <div style="width: 100%;">
+    <div class="card shadow-sm">
+        <div class="card-header">
+             Place and Time
+        </div>
+        <div class="card-body">
+            <div class="card-text">
+                <p><strong>Clinic:</strong> {{ donor_registration.donation_details.appointment_clinic.name }}</p>
+                <p><strong>Address:</strong> {{ donor_registration.donation_details.appointment_clinic.address }}</p>
+                <p><strong>Time:</strong> {{ donor_registration.donation_details.appointment_date }}, {{ donor_registration.donation_details.appointment_time }}</p>
+                <p><strong>Notes:</strong> If you cannot visit us on this date and time. Please contact us, we will schedule a new time for you.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="ratio ratio-16x9 mt-4">
+        <iframe
+            src="https://www.google.com/maps?q={{ donor_registration.donation_details.appointment_clinic.latitude }},{{ donor_registration.donation_details.appointment_clinic.longitude }}&hl=es;z=14&output=embed"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <a href="https://www.google.com/maps?q={{ donor_registration.donation_details.appointment_clinic.latitude }},{{ donor_registration.donation_details.appointment_clinic.longitude }}"
+       class="btn btn-outline-success mt-3 w-100" target="_blank">
+        Open in Google Maps
+    </a>
+
+ </div>
+</div>
+
+{% endblock %}
