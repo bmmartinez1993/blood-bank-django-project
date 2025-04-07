@@ -46,7 +46,7 @@ class BloodRequest(models.Model):
     uuid = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
 
     def __str__(self):
-        return f"{self.user.username} - {self.blood_type} - {self.status}"
+        return f"{self.user.username} | {self.blood_type} | {self.status}"
 
     def is_pending(self):
         return self.status == 'Pending'
