@@ -142,45 +142,6 @@
             </div>
 
             <div id="step-5" class="form-step" style="display: none;">
-                <h1>What is your ethnicity?</h1>
-                <p>
-                    We need people from all ethnic backgrounds to donate blood. This helps us ensure that we have a diverse supply of blood available for patients in need.
-                </p>
-
-                <div class="mb-3">
-                  <div class="form-check">
-                    <input class="form-check-input" type="radio" name="ethnicity" id="radio11" value="asian" style="width: 20px; height: 20px;" onchange="validateStep(5)">
-                    <label class="form-check-label" for="radio1">Asian</label>
-                  </div>
-
-                  <div class="form-check">
-                    <input class="form-check-input" type="radio" name="ethnicity" id="radio12" value="white" style="width: 20px; height: 20px;" onchange="validateStep(5)">
-                    <label class="form-check-label" for="radio2">White</label>
-                  </div>
-
-                  <div class="form-check">
-                    <input class="form-check-input" type="radio" name="ethnicity" id="radio13" value="black" style="width: 20px; height: 20px;" onchange="validateStep(5)">
-                    <label class="form-check-label" for="radio3">Black / African / Caribbean</label>
-                  </div>
-
-                  <div class="form-check">
-                    <input class="form-check-input" type="radio" name="ethnicity" id="radio14" value="mixed" style="width: 20px; height: 20px;" onchange="validateStep(5)">
-                    <label class="form-check-label" for="radio4">Mixed</label>
-                  </div>
-
-                  <div class="form-check">
-                    <input class="form-check-input" type="radio" name="ethnicity" id="radio15" value="prefer_not_to_say" style="width: 20px; height: 20px;" onchange="validateStep(5)">
-                    <label class="form-check-label" for="radio5">Prefer not to say</label>
-                  </div>
-                </div>
-
-                <div class="d-flex gap-2">
-                  <button type="button" class="btn btn-danger btn-lg w-25" onclick="previousStep(4)">Back</button>
-                  <button type="button" class="btn btn-success btn-lg text-white w-75" onclick="nextStep(6)" id="continue-5" disabled>Continue</button>
-                </div>
-            </div>
-
-            <div id="step-6" class="form-step" style="display: none;">
                 <h1>What is your address?</h1>
                 <p>
                     Please enter your region and city (subregion) of residence.
@@ -199,16 +160,16 @@
 
                 <div class="mb-3">
                     <label for="id_postcode" class="form-label">Postcode</label>
-                    <input type="number" class="form-control" id="id_postcode" name="postcode" required oninput="validateStep(6)">
+                    <input type="number" class="form-control" id="id_postcode" name="postcode" required oninput="validateStep(5)">
                 </div>
 
                 <div class="d-flex gap-2">
-                  <button type="button" class="btn btn-danger btn-lg w-25" onclick="previousStep(5)">Back</button>
-                  <button type="button" class="btn btn-success btn-lg text-white w-75" onclick="nextStep(7)" id="continue-6" disabled>Continue</button>
+                  <button type="button" class="btn btn-danger btn-lg w-25" onclick="previousStep(4)">Back</button>
+                  <button type="button" class="btn btn-success btn-lg text-white w-75" onclick="nextStep(6)" id="continue-5" disabled>Continue</button>
                 </div>
             </div>
 
-            <div id="step-7" class="form-step" style="display: none;">
+            <div id="step-6" class="form-step" style="display: none;">
                 <h1>What is your blood type?</h1>
                 <p>
                     Please select your blood type from the list below. If you are unsure of your blood type, you can check your medical records or ask a healthcare professional.
@@ -220,7 +181,7 @@
                 </div>
 
                 <div class="d-flex gap-2">
-                  <button type="button" class="btn btn-danger btn-lg w-25" onclick="previousStep(6)">Back</button>
+                  <button type="button" class="btn btn-danger btn-lg w-25" onclick="previousStep(5)">Back</button>
                   <button type="submit" class="btn btn-success btn-lg text-white w-75">Submit</button>
                 </div>
 
@@ -267,9 +228,6 @@
         valid = document.querySelector('input[name="sex"]:checked') !== null;
         break;
       case 5:
-        valid = document.querySelector('input[name="ethnicity"]:checked') !== null;
-        break;
-      case 6:
         valid = document.getElementById('id_postcode').value !== '';
         break;
     }
