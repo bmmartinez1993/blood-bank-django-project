@@ -5,11 +5,11 @@
 
 <section id="hero" class="d-flex align-items-center">
 <div class="py-5 container text-center home-page">
-    <h1 class="display-1 text-bold">Give Blood</h1>
-    <p class="display-4">Let's save lives together</p>
-    <div class="d-flex justify-content-center gap-3">
-      <a href="{% url 'donor_registration' %}" class="btn btn-danger btn-lg ">Become a donor</a>
-      <a href="{% url 'eligibility' %}" class="btn btn-danger btn-lg ">Check eligibility</a>
+    <div class="hero-title text-bold">Give Blood</div>
+    <div class="hero-subtitle">Let's save lives together</div>
+    <div class="d-flex flex-column flex-md-row justify-content-center gap-2">
+      <a href="{% url 'donor_registration' %}" class="btn btn-danger btn-lg">Become a donor</a>
+      <a href="{% url 'eligibility' %}" class="btn btn-danger btn-lg">Check eligibility</a>
     </div>
 </div>
 </section>

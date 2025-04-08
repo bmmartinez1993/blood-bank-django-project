@@ -89,30 +89,40 @@ body {
   background-size: cover;
 }
 
-#hero h1, #hero p {
-  color: #ffffff;
-}
-
-#hero h1 {
-    font-size: 150px;
-    margin: 0;
-    padding: 0;
-}
-
-#hero p {
-    font-size: 40px;
-    margin: 0px 0 25px 0;
-    padding: 0;
-    color: #edebeb;
-}
-
 #hero .container {
   position: relative;
 }
 
-.index-container {
-    max-width: 1180px;
-    margin: 24px auto;
+.hero-title {
+    font-size: 10rem;
+    color: #fff;
+    text-shadow: 2px 2px 20px rgba(0, 0, 0, 0.5);
+    white-space: nowrap;
+}
+
+.hero-subtitle {
+    font-size: 2rem;
+    color: #f8f9fa;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.4);
+
+    margin-bottom: -1.5rem;
+    position: relative;
+    top: -2.75rem;
+
+    animation-delay: 0.5s;
+}
+
+.hero-title, .hero-subtitle, .home-page .btn {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1.5s ease forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* Custom Form */
@@ -167,3 +177,26 @@ footer {
   .h-md-250 { height: 250px; }
 }
 
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 6rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.5rem;
+        top: -1.5rem;
+        margin-bottom: -1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-title {
+        font-size: 4rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+        top: -1rem;
+        margin-bottom: -0.5rem;
+    }
+}
