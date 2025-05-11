@@ -85,3 +85,11 @@ python manage.py shell
 # Collect the static files.
 python manage.py collectstatic
 ```
+
+## Translations
+````shell
+django-admin makemessages -l en
+django-admin makemessages -l ru
+django-admin makemessages -l kg
+django-admin compilemessages
+````

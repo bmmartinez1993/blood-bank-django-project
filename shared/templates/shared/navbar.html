@@ -37,7 +37,21 @@
                         <a class="nav-link" href="{% url 'login' %}">Login</a>
                     </li>
                 {% endif %}
+
+                <li class="nav-item">
+                    <form action="{% url 'set_language' %}" method="post">
+                    {% csrf_token %}
+                    <select name="language" onchange="this.form.submit()">
+                        <option value="" disabled selected>{{ _("language") }}</option>
+                        <option value="en">English</option>
+                        <option value="ru">Русский</option>
+                        <option value="kg">Кыргызча</option>
+                    </select>
+                </form>
+                </li>
+
             </ul>
+
         </div>
     </div>
 </nav>
