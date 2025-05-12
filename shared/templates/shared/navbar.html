@@ -38,16 +38,11 @@
                     </li>
                 {% endif %}
 
+                <li class="nav-item separator">•</li>
                 <li class="nav-item">
-                    <form action="{% url 'set_language' %}" method="post">
-                    {% csrf_token %}
-                    <select name="language" onchange="this.form.submit()">
-                        <option value="" disabled selected>{{ _("language") }}</option>
-                        <option value="en">English</option>
-                        <option value="ru">Русский</option>
-                        <option value="kg">Кыргызча</option>
-                    </select>
-                </form>
+                    <button class="btn nav-link" data-bs-toggle="modal" data-bs-target="#languageModal" style="font-size: 1.2rem;">
+                        🌐
+                    </button>
                 </li>
 
             </ul>
@@ -55,3 +50,26 @@
         </div>
     </div>
 </nav>
+
+<!-- Language Modal -->
+<div class="modal fade" id="languageModal" tabindex="-1" aria-labelledby="languageModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-center">
+      <div class="modal-header">
+        <h5 class="modal-title" id="languageModalLabel">{{ _("Choose Language") }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form action="{% url 'set_language' %}" method="post">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.path }}">
+          <div class="d-grid gap-2">
+            <button type="submit" name="language" value="en" class="btn btn-outline-danger">🇺🇸 English</button>
+            <button type="submit" name="language" value="ru" class="btn btn-outline-danger">🇷🇺 Русский</button>
+            <button type="submit" name="language" value="kg" class="btn btn-outline-danger">🇰🇬 Кыргызча</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

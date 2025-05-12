@@ -24,5 +24,8 @@ msgstr ""
 msgid "give_blood"
 msgstr "Спаси жизнь"
 
-msgid "language"
+msgid "Choose Language"
+msgstr "Выберите язык"
+
+msgid "Language"
 msgstr "Язык"

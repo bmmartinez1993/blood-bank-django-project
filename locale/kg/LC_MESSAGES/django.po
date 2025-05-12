@@ -19,7 +19,10 @@ msgstr ""
 
 #: shared/templates/shared/index.html:9
 msgid "give_blood"
-msgstr "Kon ber"
+msgstr "Кан бер"
 
-msgid "language"
-msgstr "Til"
+msgid "Choose Language"
+msgstr "Тилди тандаңыз"
+
+msgid "Language"
+msgstr "Тил"
