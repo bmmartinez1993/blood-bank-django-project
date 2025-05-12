@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: shared/templates/shared/index.html:9
-msgid "give_blood"
+msgid "Give Blood"
 msgstr "Кан бер"
 
 msgid "Choose Language"
@@ -26,3 +26,7 @@ msgstr "Тилди тандаңыз"
 
 msgid "Language"
 msgstr "Тил"
+
+#: blood/templates/blood/blood_donation.html
+msgid "Blood Donation Form"
+msgstr "Кан берүүнүн формасы"

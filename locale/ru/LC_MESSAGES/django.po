@@ -21,7 +21,7 @@ msgstr ""
 "(n%100>=11 && n%100<=14)? 2 : 3);\n"
 
 #: shared/templates/shared/index.html:9
-msgid "give_blood"
+msgid "Give Blood"
 msgstr "Спаси жизнь"
 
 msgid "Choose Language"
@@ -29,3 +29,7 @@ msgstr "Выберите язык"
 
 msgid "Language"
 msgstr "Язык"
+
+#: blood/templates/blood/blood_donation.html
+msgid "Blood Donation Form"
+msgstr "Форма донорства крови"

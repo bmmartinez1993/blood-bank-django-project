@@ -18,8 +18,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: shared/templates/shared/index.html:9
-msgid "give_blood"
+#: shared/templates/shared/index.html
+msgid "Give Blood"
 msgstr "Give Blood"
 
 msgid "Choose Language"
@@ -27,3 +27,7 @@ msgstr "Choose Language"
 
 msgid "Language"
 msgstr "Language"
+
+#: blood/templates/blood/blood_donation.html
+msgid "Blood Donation Form"
+msgstr "Blood Donation Form"
