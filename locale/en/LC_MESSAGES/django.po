@@ -22,6 +22,9 @@ msgstr ""
 msgid "Give Blood"
 msgstr "Give Blood"
 
+msgid "save_lives"
+msgstr "Let's save lives together!"
+
 msgid "Choose Language"
 msgstr "Choose Language"
 
