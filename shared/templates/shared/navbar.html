@@ -10,31 +10,31 @@
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item">
-                    <a class="nav-link" href="{% url 'blood_search' %}">Search</a>
+                    <a class="nav-link" href="{% url 'blood_search' %}">{{ _("Search") }}</a>
                 </li>
                 <li class="nav-item separator">•</li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{% url 'donor_registration' %}">Become a Donor</a>
+                    <a class="nav-link" href="{% url 'donor_registration' %}">{{ _("Become a Donor") }}</a>
                 </li>
                 <li class="nav-item separator">•</li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{% url 'blood_request' %}">Blood Request</a>
+                    <a class="nav-link" href="{% url 'blood_request' %}">{{ _("Blood Request") }}</a>
                 </li>
                 <li class="nav-item separator">•</li>
 
                 {% if user.is_authenticated %}
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'profile' %}">My Requests</a>
+                        <a class="nav-link" href="{% url 'profile' %}">{{ _("My Requests") }}</a>
                     </li>
                     <li class="nav-item separator">•</li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'logout' %}">Logout</a>
+                        <a class="nav-link" href="{% url 'logout' %}">{{ _("Logout") }}</a>
                     </li>
                 {% else %}
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'login' %}">Login</a>
+                        <a class="nav-link" href="{% url 'login' %}">{{ _("Login") }}</a>
                     </li>
                 {% endif %}
 

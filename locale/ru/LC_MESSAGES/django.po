@@ -21,6 +21,24 @@ msgstr ""
 "(n%100>=11 && n%100<=14)? 2 : 3);\n"
 
 #: shared/templates/shared/index.html
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Become a Donor"
+msgstr "Стать Донором"
+
+msgid "Blood Request"
+msgstr "Запрос Крови"
+
+msgid "My Requests"
+msgstr "Мои Запросы"
+
+msgid "Logout"
+msgstr "Выход"
+
+msgid "Login"
+msgstr "Вход"
+
 msgid "Give Blood"
 msgstr "Сдай Кровь"
 

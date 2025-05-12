@@ -19,6 +19,24 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: shared/templates/shared/index.html
+msgid "Search"
+msgstr "Search"
+
+msgid "Become a Donor"
+msgstr "Become a Donor"
+
+msgid "Blood Request"
+msgstr "Blood Request"
+
+msgid "My Requests"
+msgstr "My Requests"
+
+msgid "Logout"
+msgstr "Logout"
+
+msgid "Login"
+msgstr "Login"
+
 msgid "Give Blood"
 msgstr "Give Blood"
 
