@@ -25,6 +25,12 @@ msgstr "Give Blood"
 msgid "save_lives"
 msgstr "Let's save lives together!"
 
+msgid "Become a donor"
+msgstr "Become a donor"
+
+msgid "Check eligibility"
+msgstr "Check eligibility"
+
 msgid "Choose Language"
 msgstr "Choose Language"
 

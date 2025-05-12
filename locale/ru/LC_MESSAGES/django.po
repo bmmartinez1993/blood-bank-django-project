@@ -27,6 +27,12 @@ msgstr "Сдай Кровь"
 msgid "save_lives"
 msgstr "Давайте спасем жизни вместе!"
 
+msgid "Become a donor"
+msgstr "Станьте донором"
+
+msgid "Check eligibility"
+msgstr "Проверьте свою пригодность"
+
 msgid "Choose Language"
 msgstr "Выберите язык"
 

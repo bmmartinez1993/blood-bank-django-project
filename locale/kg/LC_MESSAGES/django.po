@@ -24,6 +24,12 @@ msgstr "Кан Бер"
 msgid "save_lives"
 msgstr "Келгиле, бирге өмүрдү сактайлы!"
 
+msgid "Become a donor"
+msgstr "Кан донору болуңуз"
+
+msgid "Check eligibility"
+msgstr "Тууралуулугун текшерүү"
+
 msgid "Choose Language"
 msgstr "Тилди тандаңыз"
 
