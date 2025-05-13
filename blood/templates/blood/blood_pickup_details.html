@@ -7,7 +7,7 @@
 
 <div class="py-5 custom-header">
     <div class="container d-flex">
-        <h1 class="display-3">Pickup Details</h1>
+        <h1 class="display-3">{{ _("blood pickup details") }}</h1>
     </div>
 </div>
 
@@ -15,14 +15,14 @@
   <div style="width: 100%;">
     <div class="card shadow-sm">
         <div class="card-header">
-             Place and Time
+             {{ _("place and time") }}
         </div>
         <div class="card-body">
             <div class="card-text">
-                <p><strong>Clinic:</strong> {{ blood_request.blood_request_details.pickup_clinic.name }}</p>
-                <p><strong>Address:</strong> {{ blood_request.blood_request_details.pickup_clinic.address }}</p>
-                <p><strong>Time:</strong> {{ blood_request.blood_request_details.pickup_date }}, {{ blood_request.blood_request_details.pickup_time }}</p>
-                <p><strong>Notes:</strong> If you cannot visit us on this date and time. Please contact us, we will schedule a new time for you.</p>
+{#                <p><strong>{{ _("clinic") }}:</strong> {{ blood_request.blood_request_details.pickup_clinic.name }}</p>#}
+{#                <p><strong>{{ _("address") }}:</strong> {{ blood_request.blood_request_details.pickup_clinic.address }}</p>#}
+                <p><strong>{{ _("time") }}:</strong> {{ blood_request.blood_request_details.pickup_date }}, {{ blood_request.blood_request_details.pickup_time }}</p>
+                <p><strong>{{ _("notes") }}:</strong> {{ _("reschedule note") }}</p>
             </div>
         </div>
     </div>
@@ -36,7 +36,7 @@
 
     <a href="https://www.google.com/maps?q={{ donor_registration.donation_details.appointment_clinic.latitude }},{{ donor_registration.donation_details.appointment_clinic.longitude }}"
        class="btn btn-outline-danger mt-3 w-100" target="_blank">
-        Open in Google Maps
+        {{ _("open in google maps") }}
     </a>
 
  </div>

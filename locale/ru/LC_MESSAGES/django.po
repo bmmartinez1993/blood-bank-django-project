@@ -60,3 +60,103 @@ msgstr "Язык"
 #: blood/templates/blood/blood_donation.html
 msgid "Blood Donation Form"
 msgstr "Форма донорства крови"
+
+msgid "blood_donation_1"
+msgstr "Вы можете сдать кровь в пунктах сдачи крови по всему Кыргызстану, от постоянных донорских центров до открытых общественных мест."
+
+#: blood/templates/blood/blood_search.html
+msgid "search"
+msgstr "Поиск"
+
+msgid "statistics"
+msgstr "Статистика"
+
+msgid "quantity of blood"
+msgstr "Количество доступной крови"
+
+msgid "filter"
+msgstr "Фильтр"
+
+msgid "search query"
+msgstr "Поиск"
+
+msgid "optional"
+msgstr "Необязательно"
+
+msgid "search placeholder"
+msgstr "Поиск по клинике или группе крови"
+
+msgid "clinic name"
+msgstr "Название клиники"
+
+msgid "filter by clinic"
+msgstr "Фильтрация по клинике"
+
+msgid "blood type"
+msgstr "Группа крови"
+
+msgid "all"
+msgstr "Все"
+
+msgid "region"
+msgstr "Регион"
+
+msgid "sub region"
+msgstr "Подрегион"
+
+msgid "sort by"
+msgstr "Сортировать по"
+
+msgid "clinic name sort"
+msgstr "Название клиники"
+
+msgid "blood type sort"
+msgstr "Группа крови"
+
+msgid "quantity sort"
+msgstr "Количество"
+
+msgid "apply filters"
+msgstr "Применить фильтры"
+
+msgid "clinic"
+msgstr "Клиника"
+
+msgid "region column"
+msgstr "Регион"
+
+msgid "address"
+msgstr "Адрес"
+
+msgid "blood"
+msgstr "Кровь"
+
+msgid "quantity"
+msgstr "Количество"
+
+msgid "contact details"
+msgstr "Контактная информация"
+
+msgid "extra details"
+msgstr "Дополнительная информация:"
+
+#: blood/templates/blood/blood_pickup_details.html
+
+msgid "blood pickup details"
+msgstr "Детали получения"
+
+msgid "place and time"
+msgstr "Место и время"
+
+msgid "time"
+msgstr "Время"
+
+msgid "notes"
+msgstr "Заметки"
+
+msgid "reschedule note"
+msgstr "Если вы не можете прийти в указанное время, пожалуйста, свяжитесь с нами — мы подберем другое время."
+
+msgid "open in google maps"
+msgstr "Открыть в Google Картах"
+

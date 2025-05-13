@@ -57,3 +57,102 @@ msgstr "Тил"
 #: blood/templates/blood/blood_donation.html
 msgid "Blood Donation Form"
 msgstr "Кан берүүнүн формасы"
+
+msgid "blood_donation_1"
+msgstr "Кыргызстандын ар кайсы жерлериндеги донордук жайларда, туруктуу донордук борборлордон тартып коомдук жайларга чейин кан бере аласыз."
+
+#: blood/templates/blood/blood_search.html
+msgid "search"
+msgstr "Издөө"
+
+msgid "statistics"
+msgstr "Статистика"
+
+msgid "quantity of blood"
+msgstr "Кандын көлөмү"
+
+msgid "filter"
+msgstr "Фильтр"
+
+msgid "search query"
+msgstr "Издөө суроосу"
+
+msgid "optional"
+msgstr "Мажбур эмес"
+
+msgid "search placeholder"
+msgstr "Оорукана же кан тобу боюнча издөө"
+
+msgid "clinic name"
+msgstr "Оорукананын аталышы"
+
+msgid "filter by clinic"
+msgstr "Оорукана боюнча чыпкалоо"
+
+msgid "blood type"
+msgstr "Кан тобу"
+
+msgid "all"
+msgstr "Баары"
+
+msgid "region"
+msgstr "Регион"
+
+msgid "sub region"
+msgstr "Кичи регион"
+
+msgid "sort by"
+msgstr "Иргөө тартиби"
+
+msgid "clinic name sort"
+msgstr "Оорукананын аталышы"
+
+msgid "blood type sort"
+msgstr "Кан тобу"
+
+msgid "quantity sort"
+msgstr "Көлөм"
+
+msgid "apply filters"
+msgstr "Фильтрлерди колдонуу"
+
+msgid "region column"
+msgstr "Регион"
+
+msgid "address"
+msgstr "Дарек"
+
+msgid "blood"
+msgstr "Кан"
+
+msgid "quantity"
+msgstr "Көлөмү"
+
+msgid "contact details"
+msgstr "Байланыш маалыматы"
+
+msgid "extra details"
+msgstr "Кошумча маалымат:"
+
+#: blood/templates/blood/blood_pickup_details.html
+
+msgid "blood pickup details"
+msgstr "Алуунун толуктоолору"
+
+msgid "place and time"
+msgstr "Жайгашкан жери жана убактысы"
+
+msgid "clinic"
+msgstr "Клиника"
+
+msgid "time"
+msgstr "Убакыт"
+
+msgid "notes"
+msgstr "Эскертүүлөр"
+
+msgid "reschedule note"
+msgstr "Эгер бул убакта келе албасаңыз, биз менен байланышып, жаңы убакыт белгилей аласыз."
+
+msgid "open in google maps"
+msgstr "Google Maps'тан ачуу"

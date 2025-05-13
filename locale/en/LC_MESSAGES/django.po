@@ -58,3 +58,103 @@ msgstr "Language"
 #: blood/templates/blood/blood_donation.html
 msgid "Blood Donation Form"
 msgstr "Blood Donation Form"
+
+msgid "blood_donation_1"
+msgstr "You can give blood at donation venues across Kyrgystan, from permanent donor centres to pop-up community venues."
+
+#: blood/templates/blood/blood_search.html
+msgid "search"
+msgstr "Search"
+
+msgid "statistics"
+msgstr "Statistics"
+
+msgid "quantity of blood"
+msgstr "Quantity of blood available."
+
+msgid "filter"
+msgstr "Filter"
+
+msgid "search query"
+msgstr "Search Query"
+
+msgid "optional"
+msgstr "Optional"
+
+msgid "search placeholder"
+msgstr "Search by clinic or blood type"
+
+msgid "clinic name"
+msgstr "Clinic name"
+
+msgid "filter by clinic"
+msgstr "Filter by clinic"
+
+msgid "blood type"
+msgstr "Blood type"
+
+msgid "all"
+msgstr "All"
+
+msgid "region"
+msgstr "Region"
+
+msgid "sub region"
+msgstr "Sub region"
+
+msgid "sort by"
+msgstr "Sort by"
+
+msgid "clinic name sort"
+msgstr "Clinic Name"
+
+msgid "blood type sort"
+msgstr "Blood Type"
+
+msgid "quantity sort"
+msgstr "Quantity"
+
+msgid "apply filters"
+msgstr "Apply filters"
+
+msgid "clinic"
+msgstr "Clinic"
+
+msgid "region column"
+msgstr "Region"
+
+msgid "address"
+msgstr "Address"
+
+msgid "blood"
+msgstr "Blood"
+
+msgid "quantity"
+msgstr "Quantity"
+
+msgid "contact details"
+msgstr "Contact details"
+
+msgid "extra details"
+msgstr "Extra details"
+
+#: blood/templates/blood/blood_pickup_details.html
+
+msgid "blood pickup details"
+msgstr "Pickup Details"
+
+msgid "place and time"
+msgstr "Place and Time"
+
+msgid "time"
+msgstr "Time"
+
+msgid "notes"
+msgstr "Notes"
+
+msgid "reschedule note"
+msgstr "If you cannot visit us on this date and time. Please contact us, we will schedule a new time for you."
+
+msgid "open in google maps"
+msgstr "Open in Google Maps"
+
