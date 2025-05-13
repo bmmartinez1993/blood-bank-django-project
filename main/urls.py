@@ -32,4 +32,5 @@ urlpatterns += i18n_patterns(
     path("admin/", admin.site.urls),
     path('', include('blood.urls')),
     path('', include('shared.urls')),
+    path('ai/', include('ai_chat.urls')),
 )

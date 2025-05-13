@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "shared",
     "location",
     "blood",
+    "ai_chat",
 ]
 
 MIDDLEWARE = [
@@ -142,3 +143,6 @@ STATICFILES_FINDERS = [
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+GEMINI_API_KEY = "AIzaSyC30MP-jXKROj4vidffI7VBCxBx-cLHNeY"
+

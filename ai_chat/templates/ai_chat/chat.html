@@ -1,0 +1,71 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}AI Chat{% endblock %}
+
+{% block content %}
+
+<div class="py-5 custom-header">
+    <div class="container d-flex">
+        <h1 class="display-3">🧠 AI Assistant</h1>
+    </div>
+</div>
+
+<div class="container d-flex justify-content-center">
+    <div style="width: 100%;">
+
+
+        <div class="my-0">
+            <h1>ℹ️ How to use AI assistant?</h1>
+            <p>You can search for information on blood donation, make blood requests, search for available blood, and receive general information about blood. <b>Please note, the assistant is working in test mode.</b></p>
+        </div>
+
+
+        <div class="chat-box d-flex flex-column mb-3" id="chat-box"></div>
+
+        <form class="custom-form" id="chat-form">
+          <div class="input-group">
+            <input type="text" id="message" class="form-control" placeholder="Ask anything..." required autocomplete="off">
+            <button class="btn btn-danger">Send</button>
+          </div>
+        </form>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<script>
+    const chatBox = document.getElementById("chat-box");
+    const form = document.getElementById("chat-form");
+    const input = document.getElementById("message");
+
+    function appendMessage(text, sender) {
+      const div = document.createElement("div");
+      div.classList.add("message", "chat-wrapper", sender === "user" ? "user-message" : "bot-message");
+
+      const rendered = marked.parse(text);
+      div.innerHTML = `${rendered}`;
+
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const userMessage = input.value.trim();
+      if (!userMessage) return;
+
+      appendMessage(userMessage, "user");
+      input.value = "";
+
+      fetch(`/ai/get-response/?message=${encodeURIComponent(userMessage)}`)
+        .then(res => res.json())
+        .then(data => {
+          appendMessage(data.response.replace(/\n/g, "<br>"), "bot");
+        });
+    });
+
+
+  </script>
+
+{% endblock %}
