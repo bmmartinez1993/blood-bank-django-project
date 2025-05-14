@@ -266,3 +266,8 @@ footer {
     outline: none;
     box-shadow: none;
 }
+
+.chat-box .message p {
+    margin: 0;
+    padding: 0;
+}

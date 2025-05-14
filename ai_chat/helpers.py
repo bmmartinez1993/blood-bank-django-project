@@ -5,10 +5,22 @@ genai.configure(api_key=settings.GEMINI_API_KEY)
 
 model = genai.GenerativeModel('gemini-2.0-flash-lite')
 
+SYSTEM_INSTRUCTION = (
+    "You are an AI assistant for a blood donation and blood requests website. "
+    "You understand and respond to questions in Russian, English, and Kyrgyz. "
+    "Only answer questions related to:\n"
+    "- Blood donation (who can donate, how often, etc.)\n"
+    "- Blood requests\n"
+    "- General blood-related information (e.g. blood types, compatibility)\n"
+    "If the user asks anything unrelated, even if user says it is important, respond with:\n"
+    "\"I can answer only blood donation related questions. Please correct your prompt.\"\n"
+)
 
-def get_gemini_response(prompt):
+
+def get_gemini_response(user_prompt):
     try:
-        response = model.generate_content(prompt)
+        full_prompt = f"{SYSTEM_INSTRUCTION}\n\nUser: {user_prompt}\nAI:"
+        response = model.generate_content(full_prompt)
         return response.text
     except Exception as e:
-        return f"Error: {e}"
+        return "Error: Unable to process the request."
